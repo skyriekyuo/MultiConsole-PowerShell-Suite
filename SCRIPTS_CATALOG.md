@@ -1,6 +1,6 @@
 ﻿# Master Custom Scripts Catalog (skyriekyuo)
 
-Auto-generated index of all custom scripts across your GitHub repositories (2026-12-25 07:22).
+Auto-generated index of all custom scripts across your GitHub repositories (2026-12-25 14:43).
 
 | ID | Repository | Type | Script Name | Path |
 | :--- | :--- | :--- | :--- | :--- |
@@ -13,33 +13,86 @@ Auto-generated index of all custom scripts across your GitHub repositories (2026
 | 7 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `GM9` | **sync_ctrnand_failsafe.gm9** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\scripts\gm9\sync_ctrnand_failsafe.gm9` |
 | 8 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `GM9` | **sync_vault.gm9** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\scripts\gm9\sync_vault.gm9` |
 | 9 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **deploy_3ds.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\scripts\deploy_3ds.ps1` |
-| 10 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PY` | **build_borders.py** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\build_borders.py` |
-| 11 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Console-Toolkit.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Console-Toolkit.ps1` |
-| 12 | Classic-ODE-Flashcart-Suite | `PY` | **build_classic_art.py** | `Classic-ODE-Flashcart-Suite\scripts\build_classic_art.py` |
-| 13 | Classic-ODE-Flashcart-Suite | `PS1` | **deploy_classic_ode.ps1** | `Classic-ODE-Flashcart-Suite\scripts\deploy_classic_ode.ps1` |
-| 14 | Classic-ODE-Flashcart-Suite | `PS1` | **Console-Toolkit.ps1** | `Classic-ODE-Flashcart-Suite\Console-Toolkit.ps1` |
-| 15 | Home-Console-Sunset-Aqua-Suite | `PY` | **build_console_art.py** | `Home-Console-Sunset-Aqua-Suite\scripts\build_console_art.py` |
-| 16 | Home-Console-Sunset-Aqua-Suite | `PS1` | **deploy_home_console.ps1** | `Home-Console-Sunset-Aqua-Suite\scripts\deploy_home_console.ps1` |
-| 17 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `Home-Console-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
-| 18 | MultiConsole-PowerShell-Suite | `SH` | **deploy_xbox_termux.sh** | `MultiConsole-PowerShell-Suite\scripts\deploy_xbox_termux.sh` |
-| 19 | MultiConsole-PowerShell-Suite | `PS1` | **Console-Toolkit.ps1** | `MultiConsole-PowerShell-Suite\Console-Toolkit.ps1` |
-| 20 | PSP-Sunset-Aqua-Suite | `PY` | **build_psp_assets.py** | `PSP-Sunset-Aqua-Suite\scripts\build_psp_assets.py` |
-| 21 | PSP-Sunset-Aqua-Suite | `PS1` | **deploy_psp.ps1** | `PSP-Sunset-Aqua-Suite\scripts\deploy_psp.ps1` |
-| 22 | PSP-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `PSP-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
-| 23 | PSVita-Sunset-Aqua-Suite | `PY` | **build_vita_assets.py** | `PSVita-Sunset-Aqua-Suite\scripts\build_vita_assets.py` |
-| 24 | PSVita-Sunset-Aqua-Suite | `PS1` | **deploy_vita.ps1** | `PSVita-Sunset-Aqua-Suite\scripts\deploy_vita.ps1` |
-| 25 | PSVita-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `PSVita-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
-| 26 | skyriekyuo | `PS1` | **Console-Toolkit.ps1** | `skyriekyuo\Console-Toolkit.ps1` |
-| 27 | skyriekyuo | `PY` | **Console_Suite_Launcher.py** | `skyriekyuo\Console_Suite_Launcher.py` |
-| 28 | Switch-Sunset-Aqua-Suite | `PY` | **build_switch_assets.py** | `Switch-Sunset-Aqua-Suite\scripts\build_switch_assets.py` |
-| 29 | Switch-Sunset-Aqua-Suite | `PS1` | **deploy_switch.ps1** | `Switch-Sunset-Aqua-Suite\scripts\deploy_switch.ps1` |
-| 30 | Switch-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `Switch-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
-| 31 | Universal-Retro-Modern-Suite | `PY` | **build_universal_art.py** | `Universal-Retro-Modern-Suite\scripts\build_universal_art.py` |
-| 32 | Universal-Retro-Modern-Suite | `PS1` | **deploy_universal.ps1** | `Universal-Retro-Modern-Suite\scripts\deploy_universal.ps1` |
-| 33 | Universal-Retro-Modern-Suite | `PS1` | **Console-Toolkit.ps1** | `Universal-Retro-Modern-Suite\Console-Toolkit.ps1` |
-
-
-
-
-
-
+| 10 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Build-NativeExes.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Build-NativeExes.ps1` |
+| 11 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PY` | **build_borders.py** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\build_borders.py` |
+| 12 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Console-Toolkit.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Console-Toolkit.ps1` |
+| 13 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Native-GitHubEngine.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Native-GitHubEngine.ps1` |
+| 14 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Omni-Hub.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Omni-Hub.ps1` |
+| 15 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Send-3dsFbiZeroData.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Send-3dsFbiZeroData.ps1` |
+| 16 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **Setup-Device.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\Setup-Device.ps1` |
+| 17 | AquaBlue-3DS-Suite-OR-ANY-MODEL | `PS1` | **ZeroData-Universal-Streamer.ps1** | `AquaBlue-3DS-Suite-OR-ANY-MODEL\ZeroData-Universal-Streamer.ps1` |
+| 18 | Classic-ODE-Flashcart-Suite | `PY` | **build_classic_art.py** | `Classic-ODE-Flashcart-Suite\scripts\build_classic_art.py` |
+| 19 | Classic-ODE-Flashcart-Suite | `PS1` | **deploy_classic_ode.ps1** | `Classic-ODE-Flashcart-Suite\scripts\deploy_classic_ode.ps1` |
+| 20 | Classic-ODE-Flashcart-Suite | `PS1` | **Build-NativeExes.ps1** | `Classic-ODE-Flashcart-Suite\Build-NativeExes.ps1` |
+| 21 | Classic-ODE-Flashcart-Suite | `PS1` | **Console-Toolkit.ps1** | `Classic-ODE-Flashcart-Suite\Console-Toolkit.ps1` |
+| 22 | Classic-ODE-Flashcart-Suite | `PS1` | **Native-GitHubEngine.ps1** | `Classic-ODE-Flashcart-Suite\Native-GitHubEngine.ps1` |
+| 23 | Classic-ODE-Flashcart-Suite | `PS1` | **Omni-Hub.ps1** | `Classic-ODE-Flashcart-Suite\Omni-Hub.ps1` |
+| 24 | Classic-ODE-Flashcart-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `Classic-ODE-Flashcart-Suite\Send-3dsFbiZeroData.ps1` |
+| 25 | Classic-ODE-Flashcart-Suite | `PS1` | **Setup-Device.ps1** | `Classic-ODE-Flashcart-Suite\Setup-Device.ps1` |
+| 26 | Classic-ODE-Flashcart-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `Classic-ODE-Flashcart-Suite\ZeroData-Universal-Streamer.ps1` |
+| 27 | Home-Console-Sunset-Aqua-Suite | `PY` | **build_console_art.py** | `Home-Console-Sunset-Aqua-Suite\scripts\build_console_art.py` |
+| 28 | Home-Console-Sunset-Aqua-Suite | `PS1` | **deploy_home_console.ps1** | `Home-Console-Sunset-Aqua-Suite\scripts\deploy_home_console.ps1` |
+| 29 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Build-NativeExes.ps1** | `Home-Console-Sunset-Aqua-Suite\Build-NativeExes.ps1` |
+| 30 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `Home-Console-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
+| 31 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Native-GitHubEngine.ps1** | `Home-Console-Sunset-Aqua-Suite\Native-GitHubEngine.ps1` |
+| 32 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Omni-Hub.ps1** | `Home-Console-Sunset-Aqua-Suite\Omni-Hub.ps1` |
+| 33 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `Home-Console-Sunset-Aqua-Suite\Send-3dsFbiZeroData.ps1` |
+| 34 | Home-Console-Sunset-Aqua-Suite | `PS1` | **Setup-Device.ps1** | `Home-Console-Sunset-Aqua-Suite\Setup-Device.ps1` |
+| 35 | Home-Console-Sunset-Aqua-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `Home-Console-Sunset-Aqua-Suite\ZeroData-Universal-Streamer.ps1` |
+| 36 | MultiConsole-PowerShell-Suite | `SH` | **deploy_xbox_termux.sh** | `MultiConsole-PowerShell-Suite\scripts\deploy_xbox_termux.sh` |
+| 37 | MultiConsole-PowerShell-Suite | `PS1` | **Build-NativeExes.ps1** | `MultiConsole-PowerShell-Suite\Build-NativeExes.ps1` |
+| 38 | MultiConsole-PowerShell-Suite | `PS1` | **Clean-Workspace.ps1** | `MultiConsole-PowerShell-Suite\Clean-Workspace.ps1` |
+| 39 | MultiConsole-PowerShell-Suite | `PS1` | **Console-Toolkit.ps1** | `MultiConsole-PowerShell-Suite\Console-Toolkit.ps1` |
+| 40 | MultiConsole-PowerShell-Suite | `PS1` | **Extended-Devices.ps1** | `MultiConsole-PowerShell-Suite\Extended-Devices.ps1` |
+| 41 | MultiConsole-PowerShell-Suite | `PS1` | **Heal-GitHubFleet.ps1** | `MultiConsole-PowerShell-Suite\Heal-GitHubFleet.ps1` |
+| 42 | MultiConsole-PowerShell-Suite | `PS1` | **Native-GitHubEngine.ps1** | `MultiConsole-PowerShell-Suite\Native-GitHubEngine.ps1` |
+| 43 | MultiConsole-PowerShell-Suite | `PS1` | **Omni-Hub.ps1** | `MultiConsole-PowerShell-Suite\Omni-Hub.ps1` |
+| 44 | MultiConsole-PowerShell-Suite | `PS1` | **SelfHeal-AllRepos.ps1** | `MultiConsole-PowerShell-Suite\SelfHeal-AllRepos.ps1` |
+| 45 | MultiConsole-PowerShell-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `MultiConsole-PowerShell-Suite\Send-3dsFbiZeroData.ps1` |
+| 46 | MultiConsole-PowerShell-Suite | `PS1` | **Setup-Device.ps1** | `MultiConsole-PowerShell-Suite\Setup-Device.ps1` |
+| 47 | MultiConsole-PowerShell-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `MultiConsole-PowerShell-Suite\ZeroData-Universal-Streamer.ps1` |
+| 48 | PSP-Sunset-Aqua-Suite | `PY` | **build_psp_assets.py** | `PSP-Sunset-Aqua-Suite\scripts\build_psp_assets.py` |
+| 49 | PSP-Sunset-Aqua-Suite | `PS1` | **deploy_psp.ps1** | `PSP-Sunset-Aqua-Suite\scripts\deploy_psp.ps1` |
+| 50 | PSP-Sunset-Aqua-Suite | `PS1` | **Build-NativeExes.ps1** | `PSP-Sunset-Aqua-Suite\Build-NativeExes.ps1` |
+| 51 | PSP-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `PSP-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
+| 52 | PSP-Sunset-Aqua-Suite | `PS1` | **Native-GitHubEngine.ps1** | `PSP-Sunset-Aqua-Suite\Native-GitHubEngine.ps1` |
+| 53 | PSP-Sunset-Aqua-Suite | `PS1` | **Omni-Hub.ps1** | `PSP-Sunset-Aqua-Suite\Omni-Hub.ps1` |
+| 54 | PSP-Sunset-Aqua-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `PSP-Sunset-Aqua-Suite\Send-3dsFbiZeroData.ps1` |
+| 55 | PSP-Sunset-Aqua-Suite | `PS1` | **Setup-Device.ps1** | `PSP-Sunset-Aqua-Suite\Setup-Device.ps1` |
+| 56 | PSP-Sunset-Aqua-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `PSP-Sunset-Aqua-Suite\ZeroData-Universal-Streamer.ps1` |
+| 57 | PSVita-Sunset-Aqua-Suite | `PY` | **build_vita_assets.py** | `PSVita-Sunset-Aqua-Suite\scripts\build_vita_assets.py` |
+| 58 | PSVita-Sunset-Aqua-Suite | `PS1` | **deploy_vita.ps1** | `PSVita-Sunset-Aqua-Suite\scripts\deploy_vita.ps1` |
+| 59 | PSVita-Sunset-Aqua-Suite | `PS1` | **Build-NativeExes.ps1** | `PSVita-Sunset-Aqua-Suite\Build-NativeExes.ps1` |
+| 60 | PSVita-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `PSVita-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
+| 61 | PSVita-Sunset-Aqua-Suite | `PS1` | **Native-GitHubEngine.ps1** | `PSVita-Sunset-Aqua-Suite\Native-GitHubEngine.ps1` |
+| 62 | PSVita-Sunset-Aqua-Suite | `PS1` | **Omni-Hub.ps1** | `PSVita-Sunset-Aqua-Suite\Omni-Hub.ps1` |
+| 63 | PSVita-Sunset-Aqua-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `PSVita-Sunset-Aqua-Suite\Send-3dsFbiZeroData.ps1` |
+| 64 | PSVita-Sunset-Aqua-Suite | `PS1` | **Setup-Device.ps1** | `PSVita-Sunset-Aqua-Suite\Setup-Device.ps1` |
+| 65 | PSVita-Sunset-Aqua-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `PSVita-Sunset-Aqua-Suite\ZeroData-Universal-Streamer.ps1` |
+| 66 | skyriekyuo | `PS1` | **Build-NativeExes.ps1** | `skyriekyuo\Build-NativeExes.ps1` |
+| 67 | skyriekyuo | `PS1` | **Console-Toolkit.ps1** | `skyriekyuo\Console-Toolkit.ps1` |
+| 68 | skyriekyuo | `PY` | **Console_Suite_Launcher.py** | `skyriekyuo\Console_Suite_Launcher.py` |
+| 69 | skyriekyuo | `PS1` | **Native-GitHubEngine.ps1** | `skyriekyuo\Native-GitHubEngine.ps1` |
+| 70 | skyriekyuo | `PS1` | **Omni-Hub.ps1** | `skyriekyuo\Omni-Hub.ps1` |
+| 71 | skyriekyuo | `PS1` | **Send-3dsFbiZeroData.ps1** | `skyriekyuo\Send-3dsFbiZeroData.ps1` |
+| 72 | skyriekyuo | `PS1` | **Setup-Device.ps1** | `skyriekyuo\Setup-Device.ps1` |
+| 73 | skyriekyuo | `PS1` | **ZeroData-Universal-Streamer.ps1** | `skyriekyuo\ZeroData-Universal-Streamer.ps1` |
+| 74 | Switch-Sunset-Aqua-Suite | `PY` | **build_switch_assets.py** | `Switch-Sunset-Aqua-Suite\scripts\build_switch_assets.py` |
+| 75 | Switch-Sunset-Aqua-Suite | `PS1` | **deploy_switch.ps1** | `Switch-Sunset-Aqua-Suite\scripts\deploy_switch.ps1` |
+| 76 | Switch-Sunset-Aqua-Suite | `PS1` | **Build-NativeExes.ps1** | `Switch-Sunset-Aqua-Suite\Build-NativeExes.ps1` |
+| 77 | Switch-Sunset-Aqua-Suite | `PS1` | **Console-Toolkit.ps1** | `Switch-Sunset-Aqua-Suite\Console-Toolkit.ps1` |
+| 78 | Switch-Sunset-Aqua-Suite | `PS1` | **Native-GitHubEngine.ps1** | `Switch-Sunset-Aqua-Suite\Native-GitHubEngine.ps1` |
+| 79 | Switch-Sunset-Aqua-Suite | `PS1` | **Omni-Hub.ps1** | `Switch-Sunset-Aqua-Suite\Omni-Hub.ps1` |
+| 80 | Switch-Sunset-Aqua-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `Switch-Sunset-Aqua-Suite\Send-3dsFbiZeroData.ps1` |
+| 81 | Switch-Sunset-Aqua-Suite | `PS1` | **Setup-Device.ps1** | `Switch-Sunset-Aqua-Suite\Setup-Device.ps1` |
+| 82 | Switch-Sunset-Aqua-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `Switch-Sunset-Aqua-Suite\ZeroData-Universal-Streamer.ps1` |
+| 83 | Universal-Retro-Modern-Suite | `PY` | **build_universal_art.py** | `Universal-Retro-Modern-Suite\scripts\build_universal_art.py` |
+| 84 | Universal-Retro-Modern-Suite | `PS1` | **deploy_universal.ps1** | `Universal-Retro-Modern-Suite\scripts\deploy_universal.ps1` |
+| 85 | Universal-Retro-Modern-Suite | `PS1` | **Build-NativeExes.ps1** | `Universal-Retro-Modern-Suite\Build-NativeExes.ps1` |
+| 86 | Universal-Retro-Modern-Suite | `PS1` | **Console-Toolkit.ps1** | `Universal-Retro-Modern-Suite\Console-Toolkit.ps1` |
+| 87 | Universal-Retro-Modern-Suite | `PS1` | **Native-GitHubEngine.ps1** | `Universal-Retro-Modern-Suite\Native-GitHubEngine.ps1` |
+| 88 | Universal-Retro-Modern-Suite | `PS1` | **Omni-Hub.ps1** | `Universal-Retro-Modern-Suite\Omni-Hub.ps1` |
+| 89 | Universal-Retro-Modern-Suite | `PS1` | **Send-3dsFbiZeroData.ps1** | `Universal-Retro-Modern-Suite\Send-3dsFbiZeroData.ps1` |
+| 90 | Universal-Retro-Modern-Suite | `PS1` | **Setup-Device.ps1** | `Universal-Retro-Modern-Suite\Setup-Device.ps1` |
+| 91 | Universal-Retro-Modern-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `Universal-Retro-Modern-Suite\ZeroData-Universal-Streamer.ps1` |
+| 92 | .ps1 | `PS1` | **.ps1** | `.ps1` |
