@@ -1,0 +1,38 @@
+name: Release Bundle
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build console bundle archive
+        run: |
+          mkdir -p release_stage out
+          for dir in dist scripts 3ds rehid Xbox_UWP; do
+            if [ -d "$dir" ]; then
+              cp -r "$dir" release_stage/
+            fi
+          done
+          rm -f release_stage/Xbox_UWP/python-manager-*.msix
+          if [ -z "$(ls -A release_stage)" ]; then
+            cp -r . release_stage/
+            rm -rf release_stage/.git release_stage/out release_stage/release_stage
+          fi
+          ARCHIVE="out/${GITHUB_REPOSITORY#*/}-${GITHUB_REF_NAME}.zip"
+          (cd release_stage && zip -r "../$ARCHIVE" .)
+          sha256sum "$ARCHIVE" > "${ARCHIVE}.sha256"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true

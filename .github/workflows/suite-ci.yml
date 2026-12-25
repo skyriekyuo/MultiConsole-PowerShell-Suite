@@ -1,0 +1,37 @@
+name: Suite CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate PowerShell scripts
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Recurse -Filter *.ps1
+          foreach ($f in $files) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error "$($f.Name): $($_.Message)" }
+              exit 1
+            }
+            if ($f.Name -eq 'Console-Toolkit.ps1') {
+              $raw = Get-Content -Raw $f.FullName
+              if ($raw -notmatch 'python-manager-\*' -or $raw -notmatch '-SkipCertificateCheck') {
+                Write-Error "$($f.FullName) is missing Xbox Dev Mode safety guards."
+                exit 1
+              }
+            }
+          }
+
+      - name: Validate Shell and Python scripts
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -exec bash -n {} +
+          find . -name '*.py' -not -path './.git/*' -exec python3 -B -m py_compile {} +
