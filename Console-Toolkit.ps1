@@ -5,27 +5,21 @@
     [string]$XboxPass = "",
     [string]$UsbDrive = "",
     [switch]$AutoDiscover,
+    [switch]$FlashDrives,
     [switch]$StartHttpServer,
     [int]$HttpPort = 8080
 )
 
 $ErrorActionPreference = "SilentlyContinue"
 
-function Get-PrimaryWiFiSubnet {
+function Get-PrimaryWiFiIP {
     $Adapter = Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
-        $_.InterfaceAlias -match "Wi-Fi|Ethernet" -and $_.IPAddress -match "^192\.168\.|^10\.0\.|^172\.(1[6-9]|2[0-9]|3[0-1])\."
+        $_.InterfaceAlias -match "Wi-Fi|Ethernet" -and $_.IPAddress -notmatch "^127\.|^169\.254\."
     } | Select-Object -First 1
     if (!$Adapter) {
         $Adapter = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notmatch "^127\.|^169\.254\." } | Select-Object -First 1
     }
     return $Adapter.IPAddress
-}
-
-function Test-ConsolePort($IP, $Port) {
-    $Tcp = New-Object System.Net.Sockets.TcpClient
-    $Async = $Tcp.BeginConnect($IP, $Port, $null, $null)
-    if ($Async.AsyncWaitHandle.WaitOne(75, $false) -and $Tcp.Connected) { $Tcp.Close(); return $true }
-    $Tcp.Close(); return $false
 }
 
 function Send-FtpBinary($LocalFile, $RemoteUrl) {
@@ -67,34 +61,59 @@ if ($XboxIP -ne "") {
     }
 }
 
-# 3. Smart Wi-Fi Console Scanner + Auto-Deployer
-if ($AutoDiscover) {
-    $LocalIP = Get-PrimaryWiFiSubnet
-    $Subnet = ($LocalIP -split '\.')[0..2] -join '.'
-    Write-Host "[Scan] Sweeping home Wi-Fi subnet ${Subnet}.1-254 (Local IP: $LocalIP)..." -ForegroundColor Cyan
-    1..254 | ForEach-Object {
-        $IP = "${Subnet}.$_"
-        if (Test-ConsolePort $IP 6000) {
-            Write-Host "  -> [Switch DBI] Found at $IP`:6000" -ForegroundColor Green
-            Get-ChildItem -Path $Workspace -Recurse -Include *.nsp,*.nsz,*.xci | ForEach-Object { Send-FtpBinary $_.FullName "ftp://${IP}:6000/$($_.Name)" }
+# 3. Auto-Copy Staged Files to Any Inserted SD Cards or USB Drives (3DS, Switch, PSP, Vita)
+if ($FlashDrives) {
+    Get-Volume | Where-Object { $_.DriveLetter -and $_.DriveType -eq "Removable" } | ForEach-Object {
+        $Drive = "$($_.DriveLetter):\"
+        if (Test-Path "${Drive}Nintendo 3DS") {
+            Copy-Item "$Workspace\3DS_SD\*" -Destination $Drive -Recurse -Force
+            Write-Host "[3DS SD] Synced staged files to $Drive" -ForegroundColor Green
         }
-        if (Test-ConsolePort $IP 5000) {
-            Write-Host "  -> [3DS ftpd] Found at $IP`:5000" -ForegroundColor Green
-            Get-ChildItem -Path $Workspace -Recurse -Include *.cia | ForEach-Object { Send-FtpBinary $_.FullName "ftp://${IP}:5000/cias/$($_.Name)" }
+        if (Test-Path "${Drive}Nintendo") {
+            Copy-Item "$Workspace\Switch_SD\*" -Destination $Drive -Recurse -Force
+            Write-Host "[Switch SD] Synced staged files to $Drive" -ForegroundColor Green
         }
-        if (Test-ConsolePort $IP 1337) {
-            Write-Host "  -> [PS Vita] Found at $IP`:1337" -ForegroundColor Green
-            Get-ChildItem -Path $Workspace -Recurse -Include *.vpk | ForEach-Object { Send-FtpBinary $_.FullName "ftp://${IP}:1337/ux0:/vpk/$($_.Name)" }
-        }
-        if (Test-ConsolePort $IP 11443) {
-            Write-Host "  -> [Xbox Series X|S Dev Mode] Found at $IP`:11443" -ForegroundColor Green
+        if (Test-Path "${Drive}PSP") {
+            Copy-Item "$Workspace\PSP_ISO\*" -Destination "${Drive}ISO\" -Recurse -Force
+            Write-Host "[PSP MS] Synced ISO/CSO files to ${Drive}ISO\" -ForegroundColor Green
         }
     }
 }
 
-# 4. Local Wi-Fi HTTP File Server (For Switch DBI HTTP Install / Vita / 3DS)
+# 4. Fast Parallel Async Subnet Scanner (~2 seconds for all 254 IPs)
+if ($AutoDiscover) {
+    $LocalIP = Get-PrimaryWiFiIP
+    $Subnet = ($LocalIP -split '\.')[0..2] -join '.'
+    Write-Host "[Fast Scan] Sweeping ${Subnet}.1-254 in parallel (Local IP: $LocalIP)..." -ForegroundColor Cyan
+
+    $Ports = @(6000, 5000, 1337, 11443, 21)
+    $Tasks = @()
+    foreach ($i in 1..254) {
+        $IP = "${Subnet}.$i"
+        foreach ($Port in $Ports) {
+            $Client = New-Object System.Net.Sockets.TcpClient
+            $Tasks += [PSCustomObject]@{ IP = $IP; Port = $Port; Client = $Client; Async = $Client.BeginConnect($IP, $Port, $null, $null) }
+        }
+    }
+    Start-Sleep -Milliseconds 350
+    foreach ($T in $Tasks) {
+        if ($T.Client.Connected) {
+            switch ($T.Port) {
+                6000  { Write-Host "  -> [Switch DBI] Live at $($T.IP):6000" -ForegroundColor Green }
+                5000  { Write-Host "  -> [3DS ftpd] Live at $($T.IP):5000" -ForegroundColor Green }
+                1337  { Write-Host "  -> [PS Vita] Live at $($T.IP):1337" -ForegroundColor Green }
+                11443 { Write-Host "  -> [Xbox Series X|S Dev Mode] Live at $($T.IP):11443" -ForegroundColor Green }
+                21    { Write-Host "  -> [FTP Console (PS3/WiiU/360)] Live at $($T.IP):21" -ForegroundColor Green }
+            }
+        }
+        $T.Client.Close()
+    }
+    Write-Host "[Fast Scan] Complete." -ForegroundColor Cyan
+}
+
+# 5. Local Wi-Fi HTTP File Server (For Switch DBI HTTP Install / Vita / 3DS)
 if ($StartHttpServer) {
-    $LocalIP = Get-PrimaryWiFiSubnet
+    $LocalIP = Get-PrimaryWiFiIP
     Write-Host "[HTTP Server] Serving $Workspace at http://${LocalIP}:${HttpPort}/ (Ctrl+C to stop)" -ForegroundColor Yellow
     $Listener = New-Object System.Net.HttpListener
     $Listener.Prefixes.Add("http://+:${HttpPort}/")
