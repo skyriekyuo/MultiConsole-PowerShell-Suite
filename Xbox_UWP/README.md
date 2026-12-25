@@ -3,4 +3,5 @@
 Place `.appx`, `.appxbundle`, `.msix`, or `.msixbundle` packages and their `Dependencies/` folder here before uploading through the Xbox Device Portal (`https://<xbox-ip>:11443`).
 
 ## Tracked Files
-- `python-manager-26.5.msix` (tracked via Git LFS)
+- `.gitkeep`
+- `python-manager-26.5.msix`
