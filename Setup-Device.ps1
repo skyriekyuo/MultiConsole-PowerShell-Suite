@@ -91,3 +91,4 @@ switch ($Device) {
         Write-Host "  2. Run ARK Loader from Game -> Memory Stick, then run ARK cIPL Flasher for permanent CFW."
     }
 }
+
