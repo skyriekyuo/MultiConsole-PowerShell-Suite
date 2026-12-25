@@ -5,3 +5,4 @@
 3. **User Responsibility:** Users are solely responsible for ensuring they own legal rights to any local software, homebrew, or backups they manage on their personal devices.
 
 
+

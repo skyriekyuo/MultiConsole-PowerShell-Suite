@@ -34,3 +34,4 @@ All transfer workflows in this repository operate **without Windows Administrato
 - **SD / FlashCarts:** Insert any 3DS, Switch, PSP, Analogue Pocket, EverDrive, or EZ-Flash SD card and run `fleet -Deploy3dsScripts` or `devices -SyncFlashCarts` for ~25 MB/s offline copying.
 
 
+

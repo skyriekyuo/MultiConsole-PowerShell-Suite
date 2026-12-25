@@ -7,3 +7,4 @@ Place `.appx`, `.appxbundle`, `.msix`, or `.msixbundle` packages and their `Depe
 - `python-manager-26.5.msix`
 
 
+
