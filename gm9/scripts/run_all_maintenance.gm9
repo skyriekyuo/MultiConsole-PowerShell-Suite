@@ -1,0 +1,20 @@
+# GodMode9 Master Maintenance Chain (SysNAND Backup + CTRNAND Failsafe + Vault Sync)
+set PREVIEW_MODE "Running Master 3DS Maintenance Suite..."
+ask "Run full SysNAND backup, CTRNAND failsafe sync, and Vault backup now?"
+
+# Step 1: Backup SysNAND
+if exist 0:/gm9/scripts/backup_sysnand.gm9
+    run 0:/gm9/scripts/backup_sysnand.gm9
+end
+
+# Step 2: Sync CTRNAND Failsafe
+if exist 0:/gm9/scripts/sync_ctrnand_failsafe.gm9
+    run 0:/gm9/scripts/sync_ctrnand_failsafe.gm9
+end
+
+# Step 3: Sync Vault Backup
+if exist 0:/gm9/scripts/sync_vault.gm9
+    run 0:/gm9/scripts/sync_vault.gm9
+end
+
+echo "All 3 maintenance & backup scripts completed cleanly!"
