@@ -35,3 +35,4 @@ if ($DownloadLatestRelease) {
         Write-Host "[Downloaded] $($Asset.name) -> $Dest" -ForegroundColor Green
     }
 }
+
