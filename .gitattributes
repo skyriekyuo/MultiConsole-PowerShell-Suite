@@ -8,3 +8,4 @@
 *.cia filter=lfs diff=lfs merge=lfs -text
 *.nsp filter=lfs diff=lfs merge=lfs -text
 *.xci filter=lfs diff=lfs merge=lfs -text
+*.msix filter=lfs diff=lfs merge=lfs -text
