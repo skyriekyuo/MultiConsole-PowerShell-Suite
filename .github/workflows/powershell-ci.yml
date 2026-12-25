@@ -1,0 +1,16 @@
+﻿name: Validate Console PowerShell Suite
+on: [push, pull_request]
+jobs:
+  test-scripts:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PowerShell AST Syntax & Linter Test
+        shell: pwsh
+        run: |
+          Get-ChildItem -Filter *.ps1 -Recurse | ForEach-Object {
+            $Errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$Errors) | Out-Null
+            if ($Errors.Count -gt 0) { throw "Syntax error in $($_.Name)" }
+            Write-Host "Verified $($_.Name) successfully."
+          }
