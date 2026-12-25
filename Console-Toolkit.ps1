@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Workspace = "$env:USERPROFILE\Documents\GitHub",
+    [string]$Workspace = "$env:USERPROFILE\Documents\GitHub\MultiConsole-PowerShell-Suite",
     [string]$XboxIP = "",
     [string]$XboxUser = "admin",
     [string]$XboxPass = "",
@@ -10,6 +10,16 @@
 )
 
 $ErrorActionPreference = "SilentlyContinue"
+
+function Get-PrimaryWiFiSubnet {
+    $Adapter = Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
+        $_.InterfaceAlias -match "Wi-Fi|Ethernet" -and $_.IPAddress -match "^192\.168\.|^10\.0\.|^172\.(1[6-9]|2[0-9]|3[0-1])\."
+    } | Select-Object -First 1
+    if (!$Adapter) {
+        $Adapter = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notmatch "^127\.|^169\.254\." } | Select-Object -First 1
+    }
+    return $Adapter.IPAddress
+}
 
 function Test-ConsolePort($IP, $Port) {
     $Tcp = New-Object System.Net.Sockets.TcpClient
@@ -29,33 +39,63 @@ function Send-FtpBinary($LocalFile, $RemoteUrl) {
     $Stream.Close()
 }
 
-# Feature 1: Unlock External USB/NVMe Drive for Xbox Series X|S Dev Mode
+# 1. Unlock External USB/NVMe Drive for Xbox Series X|S Dev Mode
 if ($UsbDrive -ne "") {
     $DriveRoot = "$($UsbDrive.TrimEnd(':')):\"
     if (Test-Path $DriveRoot) {
-        Write-Host "[Xbox USB] Unlocking full UWP read/write permissions on $DriveRoot..." -ForegroundColor Cyan
+        Write-Host "[Xbox USB] Granting full UWP permissions on $DriveRoot..." -ForegroundColor Cyan
         icacls $DriveRoot /grant "*S-1-15-2-1:(OI)(CI)F" /T /C /Q
     }
 }
 
-# Feature 2: Zero-Config Subnet Scan (Finds Switch:6000, 3DS:5000, Vita:1337, PS3/WiiU/360:21, Xbox:11443)
-if ($AutoDiscover) {
-    $LocalIP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -match "^192\.168\.|^10\." } | Select-Object -First 1).IPAddress
-    $Subnet = ($LocalIP -split '\.')[0..2] -join '.'
-    Write-Host "[Scan] Sweeping ${Subnet}.1-254 for live consoles..." -ForegroundColor Cyan
-    1..254 | ForEach-Object {
-        $IP = "${Subnet}.$_"
-        if (Test-ConsolePort $IP 6000)  { Write-Host "  -> Nintendo Switch (DBI) live at $IP`:6000" -ForegroundColor Green }
-        if (Test-ConsolePort $IP 5000)  { Write-Host "  -> Nintendo 3DS (ftpd) live at $IP`:5000" -ForegroundColor Green }
-        if (Test-ConsolePort $IP 1337)  { Write-Host "  -> PS Vita (VitaShell) live at $IP`:1337" -ForegroundColor Green }
-        if (Test-ConsolePort $IP 11443) { Write-Host "  -> Xbox Series X|S Dev Mode live at $IP`:11443" -ForegroundColor Green }
+# 2. Deploy UWP Packages to Xbox Series X|S Dev Mode
+if ($XboxIP -ne "") {
+    add-type @"
+    using System.Net;
+    using System.Security.Cryptography.X509Certificates;
+    public class TrustAllCertsPolicy : ICertificatePolicy {
+        public bool CheckValidationResult(ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem) { return true; }
+    }
+"@
+    [System.Net.ServicePointManager]::CertificatePolicy = New-Object TrustAllCertsPolicy
+    $Auth = [System.Convert]::ToBase64String([System.Text.Encoding]::ASCII.GetBytes("${XboxUser}:${XboxPass}"))
+    $Headers = @{ Authorization = "Basic $Auth" }
+
+    Get-ChildItem -Path $Workspace -Recurse -Include *.msix,*.msixbundle,*.appx,*.appxbundle | ForEach-Object {
+        Write-Host "[Xbox] Deploying $($_.Name)..." -ForegroundColor Green
+        Invoke-RestMethod -Uri "https://${XboxIP}:11443/api/app/packagemanager/package?package=$($_.Name)" -Method Post -Headers $Headers -Form @{ package = Get-Item $_.FullName } | Out-Null
     }
 }
 
-# Feature 3: Instant Local HTTP Server (Serve all repo ROMs/PKGs/NSPs over Wi-Fi to Switch DBI, Vita, or 3DS)
+# 3. Smart Wi-Fi Console Scanner + Auto-Deployer
+if ($AutoDiscover) {
+    $LocalIP = Get-PrimaryWiFiSubnet
+    $Subnet = ($LocalIP -split '\.')[0..2] -join '.'
+    Write-Host "[Scan] Sweeping home Wi-Fi subnet ${Subnet}.1-254 (Local IP: $LocalIP)..." -ForegroundColor Cyan
+    1..254 | ForEach-Object {
+        $IP = "${Subnet}.$_"
+        if (Test-ConsolePort $IP 6000) {
+            Write-Host "  -> [Switch DBI] Found at $IP`:6000" -ForegroundColor Green
+            Get-ChildItem -Path $Workspace -Recurse -Include *.nsp,*.nsz,*.xci | ForEach-Object { Send-FtpBinary $_.FullName "ftp://${IP}:6000/$($_.Name)" }
+        }
+        if (Test-ConsolePort $IP 5000) {
+            Write-Host "  -> [3DS ftpd] Found at $IP`:5000" -ForegroundColor Green
+            Get-ChildItem -Path $Workspace -Recurse -Include *.cia | ForEach-Object { Send-FtpBinary $_.FullName "ftp://${IP}:5000/cias/$($_.Name)" }
+        }
+        if (Test-ConsolePort $IP 1337) {
+            Write-Host "  -> [PS Vita] Found at $IP`:1337" -ForegroundColor Green
+            Get-ChildItem -Path $Workspace -Recurse -Include *.vpk | ForEach-Object { Send-FtpBinary $_.FullName "ftp://${IP}:1337/ux0:/vpk/$($_.Name)" }
+        }
+        if (Test-ConsolePort $IP 11443) {
+            Write-Host "  -> [Xbox Series X|S Dev Mode] Found at $IP`:11443" -ForegroundColor Green
+        }
+    }
+}
+
+# 4. Local Wi-Fi HTTP File Server (For Switch DBI HTTP Install / Vita / 3DS)
 if ($StartHttpServer) {
-    $LocalIP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -match "^192\.168\.|^10\." } | Select-Object -First 1).IPAddress
-    Write-Host "[HTTP Server] Serving $Workspace at http://${LocalIP}:${HttpPort}/ (Press Ctrl+C to stop)" -ForegroundColor Yellow
+    $LocalIP = Get-PrimaryWiFiSubnet
+    Write-Host "[HTTP Server] Serving $Workspace at http://${LocalIP}:${HttpPort}/ (Ctrl+C to stop)" -ForegroundColor Yellow
     $Listener = New-Object System.Net.HttpListener
     $Listener.Prefixes.Add("http://+:${HttpPort}/")
     $Listener.Start()
@@ -68,7 +108,7 @@ if ($StartHttpServer) {
                 $Slash = if ($_.PSIsContainer) { "/" } else { "" }
                 "<li><a href='$([System.Uri]::EscapeDataString($_.Name))$Slash'>$($_.Name)$Slash</a></li>"
             }
-            $Html = [System.Text.Encoding]::UTF8.GetBytes("<html><body><h2>Console Repo Server</h2><ul>$($Links -join '')</ul></body></html>")
+            $Html = [System.Text.Encoding]::UTF8.GetBytes("<html><body><h2>MultiConsole Repo Server</h2><ul>$($Links -join '')</ul></body></html>")
             $Ctx.Response.ContentType = "text/html"
             $Ctx.Response.OutputStream.Write($Html, 0, $Html.Length)
         } elseif (Test-Path $FullPath -PathType Leaf) {
