@@ -6,3 +6,4 @@ Place `.appx`, `.appxbundle`, `.msix`, or `.msixbundle` packages and their `Depe
 - `.gitkeep`
 - `python-manager-26.5.msix`
 
+

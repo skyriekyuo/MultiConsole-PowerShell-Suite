@@ -33,3 +33,4 @@ All transfer workflows in this repository operate **without Windows Administrato
 - **PS2 OPL:** Run `console -SetupPs2Smb` to host `\\<PC-IP>\PS2SMB` for zero-storage `.iso` streaming over Ethernet/Wi-Fi.
 - **SD / FlashCarts:** Insert any 3DS, Switch, PSP, Analogue Pocket, EverDrive, or EZ-Flash SD card and run `fleet -Deploy3dsScripts` or `devices -SyncFlashCarts` for ~25 MB/s offline copying.
 
+
