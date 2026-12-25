@@ -24,3 +24,4 @@ jobs:
             }
             Write-Host "[PASS] $($Script.Name)"
           }
+
