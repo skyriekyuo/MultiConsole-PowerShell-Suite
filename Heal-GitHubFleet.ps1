@@ -3,11 +3,9 @@
 $GhUser = "skyriekyuo"
 Write-Host "=== SKYRIKYUO FLEET HEALTH & CI WATCHDOG ===" -ForegroundColor Cyan
 
-# Check local background processes (Angel-Watch & Daemon-Worker)
 $BgProcs = @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match "Angel-Watch|Daemon-Worker" })
 Write-Host "[Local Guardians] Active background processes: $($BgProcs.Count) (Run 'both' if 0)" -ForegroundColor Yellow
 
-# Audit all remote repos and latest CI workflow status
 $Raw = gh repo list $GhUser --limit 100 --json name,visibility,updatedAt | Out-String
 $Repos = @($Raw | ConvertFrom-Json)
 
