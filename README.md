@@ -9,3 +9,19 @@ See [ZERO_DATA_TRANSFER_METHODS.md](ZERO_DATA_TRANSFER_METHODS.md) and run `Zero
 
 
 
+
+## Wireless Over-The-Air (OTA) Firmware & Homebrew Updates (`update`)
+Update custom firmware and core receiver apps wirelessly over your local Wi-Fi or 2.4 GHz Windows Mobile Hotspot **without removing SD cards** and **without affecting installed games, saves, or themes**:
+
+1. **Open the FTP receiver on your console:**
+   - **Nintendo 3DS / 2DS:** Launch **ftpd** (port `5000`).
+   - **Nintendo Switch:** Open **DBI** -> **Run FTP server** (port `6000`).
+   - **PS Vita:** Open **VitaShell** and press **Select** (port `1337`).
+2. **Run `update` in PowerShell:**
+   ```powershell
+   update                 # Auto-detects any active console on your hotspot/LAN and updates CFW
+   update -Console 3DS    # Targets Nintendo 3DS (updates Luma3DS boot.firm & boot.3dsx)
+   update -Console Switch # Targets Nintendo Switch (updates Atmosphere)
+   update -Console Vita   # Targets PS Vita (stages latest VitaShell.vpk)
+   ```
+3. **Reboot the console:** Your games, save data, and Home Menu layout remain 100% untouched.
