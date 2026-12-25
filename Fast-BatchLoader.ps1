@@ -10,8 +10,8 @@ $Headers  = @{ "User-Agent" = "OmniConsole-FastBatchLoader" }
 function Get-UniqueMedia([string[]]$Exts) {
     $Seen = @{}; $List = @()
     Get-ChildItem -Path $SourcePaths -Include $Exts -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object {
-        $H = (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash
-        if (-not $Seen.ContainsKey($H)) { $Seen[$H] = $_.FullName; $List += $_ }
+        $H = (Get-FileHash -Path $_.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash
+        if ($H -and -not $Seen.ContainsKey($H)) { $Seen[$H] = $_.FullName; $List += $_ }
     }
     return $List
 }
@@ -27,7 +27,7 @@ if ($Platform -eq "Auto") {
         Write-Host "=== FAST PC-SPEED BATCH LOADER (NO SLOW WI-FI) ===" -ForegroundColor Cyan
         Write-Host "  [1] Nintendo 3DS     (custom-install PC SD @ ~30 MB/s + 3DSBank)"
         Write-Host "  [2] Nintendo Switch  (Direct SD / DBI USB-C Batch Stage)"
-        Write-Host "  [3] Xbox Series X|S  (icacls USB 3.1 SSD Unlock & ROM Stage)"
+        Write-Host "  [3] Xbox Series X|S  (icacls USB 3.1 SSD Unlock & ROM/BIOS Stage)"
         Write-Host "  [4] PS5 / PS4        (exFAT USB Drive .pkg & etaHEN Game Stage)"
         Write-Host "  [5] PS Vita / PSP    (SD2Vita / USB Mass Storage Batch Copy)"
         Write-Host "  [6] PS2 / Wii / Retro Handhelds (OPL / USB Loader GX / OnionOS)"
@@ -53,19 +53,39 @@ switch ($Platform) {
             $F3d = $Fin.assets | Where-Object { $_.name -eq "custom-install-finalize.3dsx" } | Select-Object -First 1
             if ($F3d) { Invoke-WebRequest $F3d.browser_download_url -OutFile "${D}3ds\custom-install-finalize.3dsx" }
         }
-        $Boot9 = Get-ChildItem -Path $D, $env:USERPROFILE -Filter "boot9.bin" -Recurse | Select-Object -First 1
-        $Mov   = Get-ChildItem -Path $D, $env:USERPROFILE -Filter "movable.sed" -Recurse | Select-Object -First 1
-        $Cias  = @(Get-UniqueMedia @("*.cia") | ForEach-Object { $_.FullName })
+        $Boot9 = Get-ChildItem -Path "${D}gm9\out", $ToolDir, $env:USERPROFILE -Filter "boot9.bin" -Recurse | Select-Object -First 1
+        $Mov   = Get-ChildItem -Path "${D}gm9\out", $ToolDir, $env:USERPROFILE -Filter "movable.sed" -Recurse | Select-Object -First 1
+        # If movable.sed is not standalone, check for essentials.exefs (which contains movable.sed inside)
+        if (!$Mov) {
+            $Ess = Get-ChildItem -Path "${D}gm9\out", $ToolDir, $env:USERPROFILE -Filter "essentials.exefs" -Recurse | Select-Object -First 1
+            if ($Ess) {
+                $Raw = [System.IO.File]::ReadAllBytes($Ess.FullName)
+                $Sig = [System.Text.Encoding]::ASCII.GetBytes("SEED")
+                for ($i = 0; $i -lt ($Raw.Length - 320); $i++) {
+                    if ($Raw[$i] -eq 0x53 -and $Raw[$i+1] -eq 0x45 -and $Raw[$i+2] -eq 0x45 -and $Raw[$i+3] -eq 0x44) {
+                        $MovOut = Join-Path $ToolDir "movable.sed"
+                        [System.IO.File]::WriteAllBytes($MovOut, $Raw[$i..($i+319)])
+                        $Mov = Get-Item $MovOut
+                        Write-Host "[Extracted] Pulled movable.sed directly from essentials.exefs!" -ForegroundColor Green
+                        break
+                    }
+                }
+            }
+        }
+        if ($Boot9) { Copy-Item $Boot9.FullName "$ToolDir\boot9.bin" -Force }
+        if ($Mov)   { Copy-Item $Mov.FullName "$ToolDir\movable.sed" -Force }
+        $Cias = @(Get-UniqueMedia @("*.cia") | ForEach-Object { $_.FullName })
         if ($Boot9 -and $Mov -and $Cias.Count -gt 0) {
             Write-Host "[3DS Fast Load] Installing $($Cias.Count) unique .cia(s) directly to $D..." -ForegroundColor Green
-            & "$ToolDir\custom-install.exe" -b $Boot9.FullName -m $Mov.FullName --sd $D @Cias
+            & "$ToolDir\custom-install.exe" -b "$ToolDir\boot9.bin" -m "$ToolDir\movable.sed" --sd $D @Cias
             Write-Host "[NEXT] Insert SD in 3DS -> Homebrew Launcher -> run custom-install-finalize!" -ForegroundColor Yellow
-        } else { Write-Warning "Ensure boot9.bin, movable.sed, and .cia files are present." }
+        } else { Write-Warning "Ensure boot9.bin + movable.sed (or essentials.exefs) are dumped in GM9 -> Dump Options, and .cia files exist." }
     }
     "Switch" {
         $Sd = $Removable | Where-Object { Test-Path "$($_.DriveLetter):\atmosphere" } | Select-Object -First 1
-        if (!$Sd) { Write-Warning "Insert your Switch microSD card (or connect Switch via DBI MTP) first!"; return }
+        if (!$Sd) { Write-Warning "Insert your Switch microSD card first!"; return }
         $D = "$($Sd.DriveLetter):\"
+        if (!(Test-Path "${D}switch\prod.keys")) { Write-Host "[Tip] Dump prod.keys via Lockpick_RCM in Hekate if converting XCI/NSZ." -ForegroundColor Yellow }
         New-Item -ItemType Directory -Force -Path "${D}nsp_install" | Out-Null
         Get-UniqueMedia @("*.nsp","*.nsz","*.xci") | ForEach-Object { Copy-Item $_.FullName "${D}nsp_install\" -Force; Write-Host "[Staged] $($_.Name)" -ForegroundColor Green }
     }

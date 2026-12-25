@@ -60,3 +60,12 @@ irm https://raw.githubusercontent.com/skyriekyuo/MultiConsole-PowerShell-Suite/m
 | `setup` / `saves` / `newscript` / `clean` | Stage CFW, back up saves, scaffold new scripts, or clean duplicates. |
 | `heal` / `status` / `ghnative` | Self-heal repos, inspect CI runs, and query GitHub natively. |
 | `both` / `banish` | Start or pause background GitHub sync guardians. |
+
+### Per-Console Key & BIOS Prerequisites for `fastload`
+| Console | Required Console Keys / BIOS | How to Obtain on Device |
+| :--- | :--- | :--- |
+| **Nintendo 3DS / 2DS** | `boot9.bin` + `movable.sed` (or `essentials.exefs`) | Boot **GodMode9** (Hold Start+Power) -> Home -> Scripts -> GM9Megascript -> Dump Options -> **Dump boot9.bin & boot11.bin** + **Dump essentials.exefs**. |
+| **Nintendo Switch** | `prod.keys` (optional for XCI/NSZ conversion) | Boot **Hekate** -> Payloads -> **Lockpick_RCM** (saves to `SD:/switch/prod.keys`). Standard `.nsp` installs via DBI require no keys. |
+| **Xbox Series X\|S** | `ALL APPLICATION PACKAGES` (`S-1-15-2-1`) ACL | Applied automatically via `icacls` when running `fastload -Platform Xbox`. |
+| **PS5 / PS4 / Vita / PSP** | None required on PC | Uses `etaHEN`/`GoldHEN` (PS5/PS4) or `NoNpDrm`/`0syscall6` (Vita) directly. |
+| **PS1 / PS2 / Saturn / Dreamcast** | Console BIOS dumps (`scph*.bin`, `dc_boot.bin`, etc.) | Place your legally dumped BIOS files in `BIOS/` on your SD/USB drive. |
