@@ -55,9 +55,19 @@ if ($XboxIP -ne "") {
     $Auth = [System.Convert]::ToBase64String([System.Text.Encoding]::ASCII.GetBytes("${XboxUser}:${XboxPass}"))
     $Headers = @{ Authorization = "Basic $Auth" }
 
-    Get-ChildItem -Path $Workspace -Recurse -Include *.msix,*.msixbundle,*.appx,*.appxbundle | ForEach-Object {
+    Get-ChildItem -Path $Workspace -Recurse -Include *.msix,*.msixbundle,*.appx,*.appxbundle | Where-Object { $_.Name -notlike "python-manager-*" -and $_.Directory.Name -ne "Dependencies" } | ForEach-Object {
         Write-Host "[Xbox] Deploying $($_.Name)..." -ForegroundColor Green
-        Invoke-RestMethod -Uri "https://${XboxIP}:11443/api/app/packagemanager/package?package=$($_.Name)" -Method Post -Headers $Headers -Form @{ package = Get-Item $_.FullName } | Out-Null
+        $pkgName = [uri]::EscapeDataString($_.Name)
+        $form = @{ package = Get-Item $_.FullName }
+        $depDir = Join-Path $_.DirectoryName "Dependencies"
+        if (Test-Path $depDir) {
+            $i = 0
+            Get-ChildItem -Path $depDir -Include *.appx,*.msix -File | ForEach-Object {
+                $form["dependency$i"] = $_
+                $i++
+            }
+        }
+        Invoke-RestMethod -Uri "https://${XboxIP}:11443/api/app/packagemanager/package?package=$pkgName" -Method Post -Headers $Headers -Form $form -SkipCertificateCheck | Out-Null
     }
 }
 
