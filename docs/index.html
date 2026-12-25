@@ -3,22 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>skyriekyuo // MultiConsole Hub</title>
+  <title>skyriekyuo // MultiConsole Cloud &amp; QR Hub</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 2rem; max-width: 720px; margin: auto; }
+    body { font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 2rem; max-width: 760px; margin: auto; }
     h1 { color: #58a6ff; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem; margin: 1rem 0; }
     a { color: #3fb950; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 0.4rem; }
+    input { width: 100%; padding: 0.6rem; margin-top: 0.5rem; border-radius: 6px; border: 1px solid #30363d; background: #0d1117; color: #fff; box-sizing: border-box; }
+    #qr { margin-top: 1rem; background: #fff; padding: 12px; display: inline-block; border-radius: 8px; }
   </style>
 </head>
 <body>
-  <h1>MultiConsole Cloud Hub</h1>
-  <p>Direct console release bundles &amp; PowerShell automation suite for <strong>skyriekyuo</strong>.</p>
-  <div class="card"><strong>Latest Auto-Built Release Bundles</strong><br>
-    <a href="https://github.com">Download Console Zips (Xbox / Switch / 3DS / Vita / PSP / PS2) &rarr;</a>
+  <h1>skyriekyuo // MultiConsole Hub</h1>
+  <div class="card">
+    <strong>1. Direct Console Release Bundles</strong><br>
+    <a href="https://github.com">Download Latest Xbox / Switch / 3DS / Vita / PSP / PS2 Zips &rarr;</a>
   </div>
-  <div class="card"><strong>Source Repository &amp; Scripts</strong><br>
-    <a href="https://github.com">View MultiConsole-PowerShell-Suite on GitHub &rarr;</a>
+  <div class="card">
+    <strong>2. Instant 3DS FBI QR Code Generator</strong><br>
+    <small>Paste any direct .cia URL below to generate a scannable QR code for 3DS FBI:</small>
+    <input id="ciaUrl" type="text" placeholder="https://github.com" oninput="makeQr()">
+    <div id="qr"><img id="qrImg" src="https://qrserver.com" alt="QR Code"></div>
   </div>
+  <div class="card">
+    <strong>3. One-Line Windows PC Bootstrap Command</strong><br>
+    <code>irm https://githubusercontent.com | iex</code>
+  </div>
+  <script>
+    function makeQr() {
+      const val = document.getElementById('ciaUrl').value.trim();
+      if (val) document.getElementById('qrImg').src = 'https://qrserver.com' + encodeURIComponent(val);
+    }
+  </script>
 </body>
 </html>

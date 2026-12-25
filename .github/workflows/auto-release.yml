@@ -2,6 +2,7 @@
 on:
   push:
     branches: [ master, main ]
+    tags: [ 'v*' ]
 permissions:
   contents: write
 jobs:
@@ -20,10 +21,10 @@ jobs:
             }
           }
           Compress-Archive -Path "*.ps1","README.md" -DestinationPath "dist\PowerShell-Command-Center.zip" -Force
-      - name: Publish to Latest GitHub Release
+      - name: Publish to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest-build
-          name: Latest MultiConsole Auto-Build
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'latest-build' }}
+          name: MultiConsole Auto-Build (${{ github.ref_name }})
           files: dist/*.zip
           prerelease: false
