@@ -3,32 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>skyriekyuo // MultiConsole Cloud &amp; QR Hub</title>
+  <title>skyriekyuo // MultiConsole-PowerShell-Suite</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 2rem; max-width: 760px; margin: auto; }
-    h1 { color: #58a6ff; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; padding: 2rem; max-width: 780px; margin: auto; line-height: 1.5; }
+    h1 { color: #58a6ff; margin-bottom: 0.25rem; }
+    .badge { display: inline-block; background: #238636; color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
     .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem; margin: 1rem 0; }
     a { color: #3fb950; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 0.4rem; }
+    code { background: #0d1117; padding: 0.2rem 0.4rem; border-radius: 4px; border: 1px solid #30363d; font-size: 0.9rem; display: block; margin-top: 0.5rem; overflow-x: auto; }
     input { width: 100%; padding: 0.6rem; margin-top: 0.5rem; border-radius: 6px; border: 1px solid #30363d; background: #0d1117; color: #fff; box-sizing: border-box; }
     #qr { margin-top: 1rem; background: #fff; padding: 12px; display: inline-block; border-radius: 8px; }
   </style>
 </head>
 <body>
-  <h1>skyriekyuo // MultiConsole Hub</h1>
+  <span class="badge">VERIFIED &amp; MIT LICENSED</span>
+  <h1>MultiConsole-PowerShell-Suite</h1>
+  <p>Maintained by <strong>skyriekyuo</strong> &mdash; Zero-Data Console Streaming, Self-Healing Automation &amp; Verified Release Suite.</p>
+
   <div class="card">
-    <strong>1. Direct Console Release Bundles</strong><br>
-    <a href="https://github.com">Download Latest Xbox / Switch / 3DS / Vita / PSP / PS2 Zips &rarr;</a>
+    <strong>1. Verified Release Bundles &amp; SHA-256 Checksums</strong><br>
+    <a href="https://github.com">Download Latest Verified Release Zip &amp; SHA256SUMS.txt &rarr;</a><br>
+    <a href="https://github.com">Browse Source Code &amp; Step-by-Step Guides on GitHub &rarr;</a>
   </div>
+
   <div class="card">
     <strong>2. Instant 3DS FBI QR Code Generator</strong><br>
-    <small>Paste any direct .cia URL below to generate a scannable QR code for 3DS FBI:</small>
+    <small>Paste any direct .cia release URL below to scan with 3DS FBI (Remote Install &rarr; Scan QR Code):</small>
     <input id="ciaUrl" type="text" placeholder="https://github.com" oninput="makeQr()">
     <div id="qr"><img id="qrImg" src="https://qrserver.com" alt="QR Code"></div>
   </div>
+
   <div class="card">
-    <strong>3. One-Line Windows PC Bootstrap Command</strong><br>
+    <strong>3. One-Line Windows PowerShell Bootstrap &amp; App Launch</strong>
     <code>irm https://githubusercontent.com | iex</code>
   </div>
+
   <script>
     function makeQr() {
       const val = document.getElementById('ciaUrl').value.trim();
