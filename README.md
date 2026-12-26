@@ -1,4 +1,4 @@
-﻿# MultiConsole-PowerShell-Suite
+# MultiConsole-PowerShell-Suite
 
 Open-source PowerShell automation, zero-data local console streaming, PC-speed SD/USB batch loading, and wireless OTA firmware updating maintained by **[skyriekyuo](https://github.com/skyriekyuo)**.
 

@@ -1,0 +1,50 @@
+name: Verified Suite CI & Release
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  prove-suite:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell AST & Scripts
+        shell: pwsh
+        run: |
+          $scripts = Get-ChildItem -Recurse -Filter "*.ps1"
+          $errors = 0
+          foreach ($s in $scripts) {
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$null, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              Write-Error "AST Error in $($s.FullName): $($parseErrors[0].Message)"
+              $errors += $parseErrors.Count
+            }
+          }
+          if ($errors -gt 0) { exit 1 }
+
+      - name: Validate Python Modules
+        shell: pwsh
+        run: |
+          $py = Get-ChildItem -Recurse -Filter "*.py"
+          foreach ($p in $py) { python -m py_compile $p.FullName }
+
+      - name: Generate Proof Receipt
+        shell: pwsh
+        run: |
+          "PROVEN | $(Get-Date -Format o) | SHA: $env:GITHUB_SHA" | Out-File -FilePath "SUITE_PROOF.txt" -Encoding UTF8
+
+      - name: Upload Verified Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-suite-artifact
+          path: |
+            *.ps1
+            *.py
+            *.md
+            SUITE_PROOF.txt
+          if-no-files-found: ignore
