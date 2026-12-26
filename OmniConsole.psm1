@@ -28,3 +28,24 @@ function Invoke-OmniAutoIngest {
 }
 Set-Alias -Name ingest -Value Invoke-OmniAutoIngest
 Export-ModuleMember -Function * -Alias *
+
+function Get-Missing3DSTitles {
+    param([switch]$CopyNames)
+    $checklist = Join-Path $PSScriptRoot "MISSING_3DS_TITLES.md"
+    if (-not (Test-Path $checklist)) { Write-Warning "Checklist not found at $checklist"; return }
+
+    Get-Content $checklist | Where-Object { $_ -match "^## |^\- \[ \]" } | ForEach-Object {
+        if ($_ -match "^## ") { Write-Host "`n$_" -ForegroundColor Cyan }
+        else { Write-Host "  $_" }
+    }
+
+    if ($CopyNames) {
+        $names = Get-Content $checklist | Where-Object { $_ -match "^\- \[ \]" } | ForEach-Object {
+            ($_ -replace "^\- \[ \]\s*", "" -replace "\s*\([0-9A-Fa-f]{16}\).*$", "").Trim()
+        }
+        $names | Set-Clipboard
+        Write-Host "`nCopied $($names.Count) remaining game names to clipboard!" -ForegroundColor Green
+    }
+}
+Set-Alias -Name list-missing -Value Get-Missing3DSTitles
+Export-ModuleMember -Function * -Alias *
