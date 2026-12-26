@@ -41,3 +41,9 @@ switch ($Choice) {
         elseif ($Sub -match "^[Ww]$") { Start-Process "https://github.io" }
     }
 }
+
+function Invoke-3DSLibrarySync {
+    param([string]$SdDrive = "D:")
+    & (Join-Path $PSScriptRoot "scripts\Patch-DGS2.ps1") -SdDrive $SdDrive
+    & (Join-Path $PSScriptRoot "scripts\Sync-3DSLibrary.ps1") -SdDrive $SdDrive
+}

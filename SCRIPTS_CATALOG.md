@@ -96,3 +96,5 @@ Auto-generated index of all custom scripts across your GitHub repositories (2026
 | 90 | Universal-Retro-Modern-Suite | `PS1` | **Setup-Device.ps1** | `Universal-Retro-Modern-Suite\Setup-Device.ps1` |
 | 91 | Universal-Retro-Modern-Suite | `PS1` | **ZeroData-Universal-Streamer.ps1** | `Universal-Retro-Modern-Suite\ZeroData-Universal-Streamer.ps1` |
 | 92 | .ps1 | `PS1` | **.ps1** | `.ps1` |
+| 3DS-PATCH | MultiConsole-PowerShell-Suite | `ps1` | **Patch-DGS2.ps1** | `scripts/Patch-DGS2.ps1` |
+| 3DS-SYNC | MultiConsole-PowerShell-Suite | `ps1` | **Sync-3DSLibrary.ps1** | `scripts/Sync-3DSLibrary.ps1` |
