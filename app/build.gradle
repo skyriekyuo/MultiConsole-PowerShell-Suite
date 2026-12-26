@@ -1,0 +1,39 @@
+﻿plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.sagact.ubuntuios'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.sagact.ubuntuios"
+        minSdk 26
+        targetSdk 34
+        versionCode 15
+        versionName "15.0-SAGA-CT"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+}
