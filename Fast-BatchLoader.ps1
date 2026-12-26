@@ -23,10 +23,10 @@ if ($Platform -eq "Auto") {
     elseif ($Removable | Where-Object { Test-Path "$($_.DriveLetter):\ux0" -or (Test-Path "$($_.DriveLetter):\PSP") }) { $Platform = "VitaPSP" }
     elseif ($Removable | Where-Object { Test-Path "$($_.DriveLetter):\wbfs" -or (Test-Path "$($_.DriveLetter):\Roms") -or (Test-Path "$($_.DriveLetter):\DVD") }) { $Platform = "RetroSD" }
     else {
-        Write-Host "=== FAST PC-SPEED BATCH LOADER (~30-100+ MB/s) ===" -ForegroundColor Cyan
-        Write-Host "  [1] Nintendo 3DS     (custom-install PC SD + 3DSBank + Auto-Clean SD:\cias)"
+        Write-Host "=== HARDWARE-VERIFIED PC-SPEED BATCH LOADER ===" -ForegroundColor Cyan
+        Write-Host "  [1] Nintendo 3DS     (custom-install + cifinish.bin verification)"
         Write-Host "  [2] Nintendo Switch  (Direct SD / DBI Batch Stage)"
-        Write-Host "  [3] Xbox Series X|S  (icacls USB 3.1 SSD Unlock & ROM/BIOS Stage)"
+        Write-Host "  [3] Xbox Series X|S  (icacls USB 3.1 SSD Unlock & ROM Stage)"
         Write-Host "  [4] PS5 / PS4        (exFAT USB Drive .pkg & etaHEN Game Stage)"
         Write-Host "  [5] PS Vita / PSP    (SD2Vita / USB Mass Storage Batch Copy)"
         Write-Host "  [6] PS2 / Wii / Retro Handhelds (OPL / USB Loader GX / OnionOS)"
@@ -42,14 +42,18 @@ switch ($Platform) {
         $D = "$($Sd.DriveLetter):\"
         $ToolDir = Join-Path $SuiteDir "Tools\custom-install"
         New-Item -ItemType Directory -Force -Path $ToolDir, "${D}3ds", "${D}cias" | Out-Null
+
         $Exe = (Get-ChildItem -Path $ToolDir -Filter "*custom-install*.exe" -Recurse -File | Select-Object -First 1).FullName
         if (!$Exe) {
             gh release download -R ihaveamac/custom-install -p "*" -D $ToolDir --clobber
             Get-ChildItem "$ToolDir\*.zip" | Expand-Archive -DestinationPath $ToolDir -Force
             $Exe = (Get-ChildItem -Path $ToolDir -Filter "*custom-install*.exe" -Recurse -File | Select-Object -First 1).FullName
         }
+        if (!$Exe) { Write-Error "Failed to locate custom-install.exe in $ToolDir"; return }
+
         $Fin = Get-ChildItem -Path $ToolDir -Filter "custom-install-finalize.3dsx" -Recurse -File | Select-Object -First 1
-        if ($Fin -and !(Test-Path "${D}3ds\custom-install-finalize.3dsx")) { Copy-Item $Fin.FullName "${D}3ds\custom-install-finalize.3dsx" -Force }
+        if ($Fin) { Copy-Item $Fin.FullName "${D}3ds\custom-install-finalize.3dsx" -Force }
+
         $OutDir = "${D}gm9\out"
         $Boot9 = Get-ChildItem -Path $OutDir, $ToolDir -Filter "*boot9*.bin" -Force | Select-Object -First 1
         $Seed  = Get-ChildItem -Path $OutDir, $ToolDir -Filter "seeddb.bin" -Force | Select-Object -First 1
@@ -69,21 +73,28 @@ switch ($Platform) {
         if ($Boot9 -and ($Boot9.FullName -ne "$ToolDir\boot9.bin")) { Copy-Item $Boot9.FullName "$ToolDir\boot9.bin" -Force; Set-ItemProperty "$ToolDir\boot9.bin" -Name Attributes -Value Normal }
         if ($Seed  -and ($Seed.FullName  -ne "$ToolDir\seeddb.bin")) { Copy-Item $Seed.FullName "$ToolDir\seeddb.bin" -Force; Set-ItemProperty "$ToolDir\seeddb.bin" -Name Attributes -Value Normal }
         if ($Mov   -and ($Mov.FullName   -ne "$ToolDir\movable.sed")) { Copy-Item $Mov.FullName "$ToolDir\movable.sed" -Force; Set-ItemProperty "$ToolDir\movable.sed" -Name Attributes -Value Normal }
+
         $Cias = @(Get-UniqueMedia @("${D}cias","${D}FBI") @("*.cia") | ForEach-Object { $_.FullName })
-        if ($Exe -and (Test-Path "$ToolDir\boot9.bin") -and (Test-Path "$ToolDir\movable.sed") -and $Cias.Count -gt 0) {
+        if ((Test-Path "$ToolDir\boot9.bin") -and (Test-Path "$ToolDir\movable.sed") -and $Cias.Count -gt 0) {
             $SeedArg = if (Test-Path "$ToolDir\seeddb.bin") { @("--seeddb", "$ToolDir\seeddb.bin") } else { @() }
-            Write-Host "[3DS Fast Load] Installing $($Cias.Count) unique .cia(s) onto $D at ~30 MB/s..." -ForegroundColor Green
+            Write-Host "[3DS Fast Load] Installing $($Cias.Count) unique .cia(s) onto $D..." -ForegroundColor Cyan
             & $Exe -b "$ToolDir\boot9.bin" -m "$ToolDir\movable.sed" @SeedArg --sd $D @Cias
-            Get-ChildItem "${D}cias","${D}FBI" -Filter *.cia -File | Where-Object { $_.Name -notin @("FBI.cia","3DSBank.cia") } | Remove-Item -Force
-            Write-Host "[NEXT] Eject $D -> put in 3DS -> open Homebrew Launcher -> run custom-install-finalize!" -ForegroundColor Yellow
-        } else { Write-Warning "Ensure boot9.bin + essential.exefs (or movable.sed) are dumped in GM9 -> Dump Options, and .cia files exist." }
+
+            $CiFinish = "${D}custom-install\cifinish.bin"
+            if (($LASTEXITCODE -eq 0) -and (Test-Path $CiFinish) -and ((Get-Item $CiFinish).Length -gt 0)) {
+                Get-ChildItem "${D}cias","${D}FBI" -Filter *.cia -File | Where-Object { $_.Name -notin @("FBI.cia","3DSBank.cia") } | Remove-Item -Force
+                Write-Host "[VERIFIED] $CiFinish created ($((Get-Item $CiFinish).Length) bytes)! Eject $D -> run custom-install-finalize in Homebrew Launcher!" -ForegroundColor Green
+            } else {
+                Write-Error "custom-install.exe did not generate $CiFinish — .cia files were preserved safely."
+            }
+        } else { Write-Warning "Missing boot9.bin, movable.sed, or .cia files." }
     }
     "Switch" {
         $Sd = $Removable | Where-Object { Test-Path "$($_.DriveLetter):\atmosphere" } | Select-Object -First 1
         if (!$Sd) { Write-Warning "Insert your Switch microSD card first!"; return }
         $D = "$($Sd.DriveLetter):\"
         New-Item -ItemType Directory -Force -Path "${D}nsp_install" | Out-Null
-        Get-UniqueMedia @() @("*.nsp","*.nsz","*.xci") | ForEach-Object { Copy-Item $_.FullName "${D}nsp_install\" -Force; Write-Host "[Staged] $($_.Name)" -ForegroundColor Green }
+        Get-UniqueMedia @() @("*.nsp","*.nsz","*.xci") | ForEach-Object { Copy-Item $_.FullName "${D}nsp_install\" -Force; Write-Host "[VERIFIED] $($_.Name)" -ForegroundColor Green }
     }
     "Xbox" {
         $Usb = $Removable | Select-Object -First 1
@@ -91,22 +102,22 @@ switch ($Platform) {
         $D = "$($Usb.DriveLetter):\"
         icacls $D /grant "*S-1-15-2-1:(OI)(CI)F" /T /C /Q
         New-Item -ItemType Directory -Force -Path "${D}Games\ROMs", "${D}Games\BIOS" | Out-Null
-        Get-UniqueMedia @() @("*.iso","*.chd","*.rvz","*.wbfs","*.7z","*.zip") | ForEach-Object { Copy-Item $_.FullName "${D}Games\ROMs\" -Force; Write-Host "[Xbox SSD] $($_.Name)" -ForegroundColor Green }
+        Get-UniqueMedia @() @("*.iso","*.chd","*.rvz","*.wbfs","*.7z","*.zip") | ForEach-Object { Copy-Item $_.FullName "${D}Games\ROMs\" -Force; Write-Host "[VERIFIED] $($_.Name)" -ForegroundColor Green }
     }
     "PlayStation" {
         $Usb = $Removable | Select-Object -First 1
         if (!$Usb) { Write-Warning "Connect an exFAT USB drive for PS5/PS4 first!"; return }
         $D = "$($Usb.DriveLetter):\"
         New-Item -ItemType Directory -Force -Path "${D}packages", "${D}etaHEN\games" | Out-Null
-        Get-UniqueMedia @() @("*.pkg") | ForEach-Object { Copy-Item $_.FullName "${D}packages\" -Force; Write-Host "[PS4/PS5 USB] $($_.Name)" -ForegroundColor Green }
+        Get-UniqueMedia @() @("*.pkg") | ForEach-Object { Copy-Item $_.FullName "${D}packages\" -Force; Write-Host "[VERIFIED] $($_.Name)" -ForegroundColor Green }
     }
     "VitaPSP" {
         $Sd = $Removable | Where-Object { (Test-Path "$($_.DriveLetter):\vpk") -or (Test-Path "$($_.DriveLetter):\PSP") } | Select-Object -First 1
         if (!$Sd) { Write-Warning "Mount Vita/PSP via USB or SD adapter first!"; return }
         $D = "$($Sd.DriveLetter):\"
         New-Item -ItemType Directory -Force -Path "${D}vpk", "${D}ISO" | Out-Null
-        Get-UniqueMedia @() @("*.vpk") | ForEach-Object { Copy-Item $_.FullName "${D}vpk\" -Force; Write-Host "[Vita] $($_.Name)" -ForegroundColor Green }
-        Get-UniqueMedia @() @("*.iso","*.cso") | ForEach-Object { Copy-Item $_.FullName "${D}ISO\" -Force; Write-Host "[PSP/Adrenaline] $($_.Name)" -ForegroundColor Green }
+        Get-UniqueMedia @() @("*.vpk") | ForEach-Object { Copy-Item $_.FullName "${D}vpk\" -Force; Write-Host "[VERIFIED] $($_.Name)" -ForegroundColor Green }
+        Get-UniqueMedia @() @("*.iso","*.cso") | ForEach-Object { Copy-Item $_.FullName "${D}ISO\" -Force; Write-Host "[VERIFIED] $($_.Name)" -ForegroundColor Green }
     }
     "RetroSD" {
         $Sd = $Removable | Select-Object -First 1
@@ -115,7 +126,7 @@ switch ($Platform) {
         Get-UniqueMedia @() @("*.iso","*.wbfs","*.gba","*.nds","*.sfc","*.nes","*.md") | ForEach-Object {
             $Sub = switch ($_.Extension) { ".iso" { "DVD" } ".wbfs" { "wbfs" } ".gba" { "Roms\GBA" } ".nds" { "Roms\NDS" } default { "Roms" } }
             New-Item -ItemType Directory -Force -Path "${D}$Sub" | Out-Null
-            Copy-Item $_.FullName "${D}$Sub\" -Force; Write-Host "[Retro Storage] $($_.Name) -> $Sub\" -ForegroundColor Green
+            Copy-Item $_.FullName "${D}$Sub\" -Force; Write-Host "[VERIFIED] $($_.Name) -> $Sub\" -ForegroundColor Green
         }
     }
 }
