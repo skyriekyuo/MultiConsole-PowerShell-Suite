@@ -24,3 +24,14 @@ function both   { angel; daemon }
 function banish { Get-Process powershell | Where-Object { `$_.Id -ne `$PID } | Stop-Process -Force }
 "@ | Set-Content -Path $PROFILE -Encoding UTF8
 Write-Host "[BOOTSTRAP COMPLETE] All skyriekyuo repos cloned & 'console', 'angel', 'daemon', 'both', 'banish' active!" -ForegroundColor Green
+
+# Ensure OmniConsole module (including fastload, stream, update, and ingest) auto-loads in PowerShell
+$modPath = Join-Path $PSScriptRoot "OmniConsole.psm1"
+if ((Test-Path $modPath) -and ($PROFILE)) {
+    $profDir = Split-Path $PROFILE -Parent
+    if (-not (Test-Path $profDir)) { New-Item -ItemType Directory -Path $profDir -Force | Out-Null }
+    if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force | Out-Null }
+    if ((Get-Content $PROFILE -Raw -ErrorAction SilentlyContinue) -notmatch "OmniConsole\.psm1") {
+        Add-Content -Path $PROFILE -Value "`nImport-Module `"$modPath`" -Force" -Encoding UTF8
+    }
+}
