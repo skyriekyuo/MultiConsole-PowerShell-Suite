@@ -47,3 +47,17 @@ function Invoke-3DSLibrarySync {
     & (Join-Path $PSScriptRoot "scripts\Patch-DGS2.ps1") -SdDrive $SdDrive
     & (Join-Path $PSScriptRoot "scripts\Sync-3DSLibrary.ps1") -SdDrive $SdDrive
 }
+
+function Invoke-OmniAutoIngest {
+    param(
+        [string]$Platform = "All",
+        [string]$SdDrive = "D:",
+        [switch]$Watch
+    )
+    $script = Join-Path $PSScriptRoot "scripts\Auto-IngestAllConsoles.ps1"
+    if ($Watch) {
+        & $script -Platform $Platform -SdDrive $SdDrive -Watch
+    } else {
+        & $script -Platform $Platform -SdDrive $SdDrive
+    }
+}

@@ -98,3 +98,5 @@ Auto-generated index of all custom scripts across your GitHub repositories (2026
 | 92 | .ps1 | `PS1` | **.ps1** | `.ps1` |
 | 3DS-PATCH | MultiConsole-PowerShell-Suite | `ps1` | **Patch-DGS2.ps1** | `scripts/Patch-DGS2.ps1` |
 | 3DS-SYNC | MultiConsole-PowerShell-Suite | `ps1` | **Sync-3DSLibrary.ps1** | `scripts/Sync-3DSLibrary.ps1` |
+| 3DS-AUTO | MultiConsole-PowerShell-Suite | `ps1` | **Auto-Ingest3DS.ps1** | `scripts/Auto-Ingest3DS.ps1` |
+| OMNI-INGEST | MultiConsole-PowerShell-Suite | `ps1` | **Auto-IngestAllConsoles.ps1** | `scripts/Auto-IngestAllConsoles.ps1` |
