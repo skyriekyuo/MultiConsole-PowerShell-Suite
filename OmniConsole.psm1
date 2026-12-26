@@ -12,3 +12,19 @@ function Start-AngelWatch       { Start-Process powershell.exe -WindowStyle Hidd
 function Start-DaemonWorker     { Start-Process powershell.exe -WindowStyle Hidden -ArgumentList "-ExecutionPolicy Bypass -File `"$ModuleRoot\Daemon-Worker.ps1`"" }
 
 Export-ModuleMember -Function Start-OmniHub, Start-ConsoleCenter, Start-ExtendedDevices, Start-ZeroDataStream, Send-3dsFbiDirect, Invoke-FleetSync, Repair-GitHubFleet, Test-FleetHealth, Backup-OfflineVault, Start-AngelWatch, Start-DaemonWorker
+
+function Invoke-OmniAutoIngest {
+    param(
+        [string]$Platform = "All",
+        [string]$SdDrive = "D:",
+        [switch]$Watch
+    )
+    $script = Join-Path $PSScriptRoot "scripts\Auto-IngestAllConsoles.ps1"
+    if ($Watch) {
+        & $script -Platform $Platform -SdDrive $SdDrive -Watch
+    } else {
+        & $script -Platform $Platform -SdDrive $SdDrive
+    }
+}
+Set-Alias -Name ingest -Value Invoke-OmniAutoIngest
+Export-ModuleMember -Function * -Alias *
