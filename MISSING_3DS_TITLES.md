@@ -41,6 +41,6 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 
 ## ROM Hacks, Translations & Ports (4)
 - [ ] The Great Ace Attorney 2: Resolve (English Fan Translation v2.1.0)
-- [ ] Celeste 3DS (D:\cias\_hold_until_base_game\Celeste3DS.cia)
+- [x] Celeste 3DS (D:\cias\_hold_until_base_game\Celeste3DS.cia)
 - [ ] Chrono Trigger (NDS ROM Hack -> D:\roms\nds\)
 - [ ] Fire Emblem: Faint Shadows (Santiago) (ROM Hack)
