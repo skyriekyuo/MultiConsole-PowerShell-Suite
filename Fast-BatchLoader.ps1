@@ -43,11 +43,11 @@ switch ($Platform) {
         $ToolDir = Join-Path $SuiteDir "Tools\custom-install"
         New-Item -ItemType Directory -Force -Path $ToolDir, "${D}3ds", "${D}cias" | Out-Null
 
-        $Exe = (Get-ChildItem -Path $ToolDir -Filter "*custom-install*.exe" -Recurse -File | Select-Object -First 1).FullName
+        $Exe = (Get-ChildItem -Path $ToolDir -Filter "custom-install.exe" -Recurse -File | Select-Object -First 1).FullName
         if (!$Exe) {
             gh release download -R ihaveamac/custom-install -p "*" -D $ToolDir --clobber
             Get-ChildItem "$ToolDir\*.zip" | Expand-Archive -DestinationPath $ToolDir -Force
-            $Exe = (Get-ChildItem -Path $ToolDir -Filter "*custom-install*.exe" -Recurse -File | Select-Object -First 1).FullName
+            $Exe = (Get-ChildItem -Path $ToolDir -Filter "custom-install.exe" -Recurse -File | Select-Object -First 1).FullName
         }
         if (!$Exe) { Write-Error "Failed to locate custom-install.exe in $ToolDir"; return }
 
@@ -130,3 +130,4 @@ switch ($Platform) {
         }
     }
 }
+
