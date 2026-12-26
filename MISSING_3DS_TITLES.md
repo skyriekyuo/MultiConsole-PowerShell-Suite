@@ -3,10 +3,10 @@
 Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *The Great Ace Attorney 2* before running .\scripts\Patch-DGS2.ps1), then run .\scripts\Sync-3DSLibrary.ps1 and finalize on your 3DS via custom-install-finalize.
 
 ## Retail Nintendo 3DS Games (25)
-- [ ] Phoenix Wright: Ace Attorney Trilogy (0004000000137E00)
+- [x] Phoenix Wright: Ace Attorney Trilogy (0004000000137E00)
 - [ ] Apollo Justice: Ace Attorney (00040000001C6000)
 - [ ] The Great Ace Attorney 2: Resolve [JPN Base] (0004000000197100)
-- [ ] Professor Layton and the Azran Legacy (0004000000127900)
+- [x] Professor Layton and the Azran Legacy (0004000000127900)
 - [ ] Fire Emblem Awakening (00040000000A0500)
 - [ ] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
 - [ ] Shin Megami Tensei IV (00040000000E5C00)
