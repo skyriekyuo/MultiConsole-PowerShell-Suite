@@ -21,7 +21,7 @@ $movable = Get-ChildItem $ciFolder, "$SdDrive\" -Filter "movable.sed" -Recurse -
 $newCias = Get-ChildItem $ciaDir -Filter "*.cia" -File | Where-Object { $_.Name -notin @("FBI.cia", "3DSBank.cia") }
 if ($newCias.Count -gt 0) {
     Write-Host "Installing $($newCias.Count) new .cia file(s) onto $SdDrive\..." -ForegroundColor Cyan
-    $ciaPaths = $newCias.FullName
+    $ciaPaths = @($newCias.FullName)
     if ($exe) {
         & $exe.FullName -b $boot9.FullName -m $movable.FullName --sd "$SdDrive\" @ciaPaths
     } elseif ($py) {
@@ -121,3 +121,4 @@ if (Test-Path $checklist) {
         git push origin master
     }
 }
+
