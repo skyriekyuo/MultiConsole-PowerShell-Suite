@@ -1,6 +1,6 @@
 ﻿param(
     [ValidateSet("Auto","3DS","Switch","Xbox","PlayStation","VitaPSP","RetroSD")][string]$Platform = "Auto",
-    [string[]]$SourcePaths = @("$env:USERPROFILE\Downloads", "$env:USERPROFILE\Documents")
+    [string[]]$SourcePaths = @("$env:USERPROFILE")
 )
 $ErrorActionPreference = "SilentlyContinue"
 $SuiteDir = "$env:USERPROFILE\Documents\GitHub\MultiConsole-PowerShell-Suite"
@@ -8,7 +8,7 @@ $SuiteDir = "$env:USERPROFILE\Documents\GitHub\MultiConsole-PowerShell-Suite"
 function Get-UniqueMedia([string[]]$ExtraPaths, [string[]]$Exts) {
     $Seen = @{}; $List = @()
     $AllPaths = @($SourcePaths + $ExtraPaths | Where-Object { $_ -and (Test-Path $_) })
-    Get-ChildItem -Path $AllPaths -Include $Exts -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -Path $AllPaths -Include $Exts -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch "\\AppData\\|\\\.git\\" } | ForEach-Object {
         $H = (Get-FileHash -Path $_.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash
         if ($H -and -not $Seen.ContainsKey($H)) { $Seen[$H] = $_.FullName; $List += $_ }
     }
@@ -23,10 +23,10 @@ if ($Platform -eq "Auto") {
     elseif ($Removable | Where-Object { Test-Path "$($_.DriveLetter):\ux0" -or (Test-Path "$($_.DriveLetter):\PSP") }) { $Platform = "VitaPSP" }
     elseif ($Removable | Where-Object { Test-Path "$($_.DriveLetter):\wbfs" -or (Test-Path "$($_.DriveLetter):\Roms") -or (Test-Path "$($_.DriveLetter):\DVD") }) { $Platform = "RetroSD" }
     else {
-        Write-Host "=== HARDWARE-VERIFIED PC-SPEED BATCH LOADER ===" -ForegroundColor Cyan
-        Write-Host "  [1] Nintendo 3DS     (custom-install + cifinish.bin verification)"
+        Write-Host "=== HARDWARE-VERIFIED PC-SPEED BATCH LOADER (~30-100+ MB/s) ===" -ForegroundColor Cyan
+        Write-Host "  [1] Nintendo 3DS     (python -m custominstall + pyctr + cifinish.bin verify)"
         Write-Host "  [2] Nintendo Switch  (Direct SD / DBI Batch Stage)"
-        Write-Host "  [3] Xbox Series X|S  (icacls USB 3.1 SSD Unlock & ROM Stage)"
+        Write-Host "  [3] Xbox Series X|S  (icacls USB 3.1 SSD Unlock & ROM/BIOS Stage)"
         Write-Host "  [4] PS5 / PS4        (exFAT USB Drive .pkg & etaHEN Game Stage)"
         Write-Host "  [5] PS Vita / PSP    (SD2Vita / USB Mass Storage Batch Copy)"
         Write-Host "  [6] PS2 / Wii / Retro Handhelds (OPL / USB Loader GX / OnionOS)"
@@ -41,18 +41,16 @@ switch ($Platform) {
         if (!$Sd) { Write-Warning "Insert your 3DS SD card into your PC first!"; return }
         $D = "$($Sd.DriveLetter):\"
         $ToolDir = Join-Path $SuiteDir "Tools\custom-install"
+        $SrcDir  = Join-Path $ToolDir "repo"
         New-Item -ItemType Directory -Force -Path $ToolDir, "${D}3ds", "${D}cias" | Out-Null
 
-        $Exe = (Get-ChildItem -Path $ToolDir -Filter "custom-install.exe" -Recurse -File | Select-Object -First 1).FullName
-        if (!$Exe) {
-            gh release download -R ihaveamac/custom-install -p "*" -D $ToolDir --clobber
-            Get-ChildItem "$ToolDir\*.zip" | Expand-Archive -DestinationPath $ToolDir -Force
-            $Exe = (Get-ChildItem -Path $ToolDir -Filter "custom-install.exe" -Recurse -File | Select-Object -First 1).FullName
+        if (!(Test-Path "$SrcDir\custominstall\__main__.py")) {
+            gh repo clone ihaveamac/custom-install $SrcDir -- --depth 1 2>$null
+            python -m pip install --user -q pyctr events pycryptodomex $SrcDir 2>$null
         }
-        if (!$Exe) { Write-Error "Failed to locate custom-install.exe in $ToolDir"; return }
-
-        $Fin = Get-ChildItem -Path $ToolDir -Filter "custom-install-finalize.3dsx" -Recurse -File | Select-Object -First 1
-        if ($Fin) { Copy-Item $Fin.FullName "${D}3ds\custom-install-finalize.3dsx" -Force }
+        if (!(Test-Path "${D}3ds\custom-install-finalize.3dsx")) {
+            gh release download -R ihaveamac/custom-install -p "custom-install-finalize.3dsx" -D "${D}3ds" --clobber 2>$null
+        }
 
         $OutDir = "${D}gm9\out"
         $Boot9 = Get-ChildItem -Path $OutDir, $ToolDir -Filter "*boot9*.bin" -Force | Select-Object -First 1
@@ -77,17 +75,17 @@ switch ($Platform) {
         $Cias = @(Get-UniqueMedia @("${D}cias","${D}FBI") @("*.cia") | ForEach-Object { $_.FullName })
         if ((Test-Path "$ToolDir\boot9.bin") -and (Test-Path "$ToolDir\movable.sed") -and $Cias.Count -gt 0) {
             $SeedArg = if (Test-Path "$ToolDir\seeddb.bin") { @("--seeddb", "$ToolDir\seeddb.bin") } else { @() }
-            Write-Host "[3DS Fast Load] Installing $($Cias.Count) unique .cia(s) onto $D..." -ForegroundColor Cyan
-            & $Exe -b "$ToolDir\boot9.bin" -m "$ToolDir\movable.sed" @SeedArg --sd $D @Cias
+            Write-Host "[3DS Fast Load] Installing $($Cias.Count) unique .cia(s) onto $D via python -m custominstall..." -ForegroundColor Cyan
+            python -m custominstall -b "$ToolDir\boot9.bin" -m "$ToolDir\movable.sed" @SeedArg --sd $D @Cias
 
             $CiFinish = "${D}custom-install\cifinish.bin"
             if (($LASTEXITCODE -eq 0) -and (Test-Path $CiFinish) -and ((Get-Item $CiFinish).Length -gt 0)) {
                 Get-ChildItem "${D}cias","${D}FBI" -Filter *.cia -File | Where-Object { $_.Name -notin @("FBI.cia","3DSBank.cia") } | Remove-Item -Force
                 Write-Host "[VERIFIED] $CiFinish created ($((Get-Item $CiFinish).Length) bytes)! Eject $D -> run custom-install-finalize in Homebrew Launcher!" -ForegroundColor Green
             } else {
-                Write-Error "custom-install.exe did not generate $CiFinish — .cia files were preserved safely."
+                Write-Error "cifinish.bin was not created — .cia installers were preserved safely."
             }
-        } else { Write-Warning "Missing boot9.bin, movable.sed, or .cia files." }
+        } else { Write-Warning "Ensure boot9.bin + essential.exefs (or movable.sed) are dumped in GM9 -> Dump Options, and .cia files exist." }
     }
     "Switch" {
         $Sd = $Removable | Where-Object { Test-Path "$($_.DriveLetter):\atmosphere" } | Select-Object -First 1
@@ -130,4 +128,3 @@ switch ($Platform) {
         }
     }
 }
-
