@@ -9,7 +9,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [ ] Professor Layton and the Azran Legacy (0004000000127900)
 - [x] Fire Emblem Awakening (00040000000A0500)
 - [x] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
-- [ ] Shin Megami Tensei IV (00040000000E5C00)
+- [x] Shin Megami Tensei IV (00040000000E5C00)
 - [x] Shin Megami Tensei IV: Apocalypse (00040000001A6B00)
 - [x] Shin Megami Tensei: Strange Journey Redux (00040000001CE100)
 - [x] Shin Megami Tensei: Devil Survivor Overclocked (000400000009C000)
@@ -34,13 +34,13 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [ ] Dark Void Zero
 - [x] Shantae: Risky's Revenge
 - [x] Cave Story (DSiWare)
-- [ ] Earthworm Jim (DSiWare)
+- [x] Earthworm Jim (DSiWare)
 - [ ] Art Style: Boxlife
 - [ ] Art Style: Pictobits
-- [ ] Mighty Flip Champs! / Mighty Milky Way
+- [x] Mighty Flip Champs! / Mighty Milky Way
 
 ## ROM Hacks, Translations & Ports (4)
-- [ ] The Great Ace Attorney 2: Resolve (English Fan Translation v2.1.0)
+- [x] The Great Ace Attorney 2: Resolve (English Fan Translation v2.1.0)
 - [ ] Celeste 3DS (D:\cias\_hold_until_base_game\Celeste3DS.cia)
 - [x] Chrono Trigger (NDS ROM Hack -> D:\roms\nds\)
 - [x] Fire Emblem FE8 ROM Hacks (D:\roms\gba\)
