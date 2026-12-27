@@ -1,3 +1,4 @@
+﻿[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 param(
     [ValidateSet("StartDaemon", "ProbeAll", "ProvisionAndroid", "ProvisionIOS", "AttachUsbBus", "StageSafe", "FetchPayloads", "SortDrop", "StartDnsBlocker")]
     [string]$Mode = "StartDaemon",
