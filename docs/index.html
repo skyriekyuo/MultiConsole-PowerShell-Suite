@@ -5,38 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SAGA-CT OS">
-<title>SAGA-CT Multi-Theme Control OS</title>
+<title>SAGA-CT v35.0 Universal Ecosystem OS</title>
 <style>
-  :root {
-    --bg: radial-gradient(circle at top, #182848 0%, #090d16 100%);
-    --accent: #0a84ff;
-    --panel: rgba(255,255,255,0.12);
-    --text: #ffffff;
-    --term: #32d74b;
-  }
-  body.theme-sunset { --bg: linear-gradient(135deg, #2b1055 0%, #7597de 55%, #ff7e5f 100%); --accent: #ff7e5f; --panel: rgba(15,10,30,0.45); --term: #ffd166; }
+  :root { --bg: radial-gradient(circle at top, #182848 0%, #090d16 100%); --accent: #0a84ff; --panel: rgba(255,255,255,0.11); --term: #32d74b; }
+  body.theme-sunset { --bg: linear-gradient(135deg, #2b1055 0%, #7597de 55%, #ff7e5f 100%); --accent: #ff7e5f; --panel: rgba(15,10,30,0.48); --term: #ffd166; }
   body.theme-jarvis { --bg: radial-gradient(circle at center, #06283d 0%, #020813 100%); --accent: #00f0ff; --panel: rgba(0,240,255,0.10); --term: #00f0ff; }
-  body.theme-ubuntu { --bg: linear-gradient(160deg, #300a24 0%, #5e2750 60%, #77216f 100%); --accent: #e95420; --panel: rgba(20,5,15,0.50); --term: #8ae234; }
-  body.theme-aquablue { --bg: linear-gradient(145deg, #003973 0%, #0077b6 55%, #00b4d8 100%); --accent: #00e5ff; --panel: rgba(0,25,50,0.42); --term: #90e0ef; }
-
+  body.theme-ubuntu { --bg: linear-gradient(160deg, #300a24 0%, #5e2750 60%, #77216f 100%); --accent: #e95420; --panel: rgba(20,5,15,0.52); --term: #8ae234; }
+  body.theme-aquablue { --bg: linear-gradient(145deg, #003973 0%, #0077b6 55%, #00b4d8 100%); --accent: #00e5ff; --panel: rgba(0,25,50,0.45); --term: #90e0ef; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.35s ease; }
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; font-size: 12px; font-weight: 600; }
-  .island { margin: 4px auto 8px; background: rgba(0,0,0,0.85); border-radius: 22px; padding: 8px 18px; display: flex; align-items: center; gap: 10px; font-size: 12px; border: 1px solid rgba(255,255,255,0.15); }
+  body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; padding: 10px 18px; font-size: 12px; font-weight: 600; }
+  .island { margin: 4px auto 8px; background: rgba(0,0,0,0.86); border-radius: 22px; padding: 8px 18px; display: flex; align-items: center; gap: 10px; font-size: 12px; border: 1px solid rgba(255,255,255,0.16); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; }
   .dot.online { background: #34c759; box-shadow: 0 0 10px #34c759; }
   .themes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 4px 12px 10px; }
-  .t-btn { background: var(--panel); border: 1px solid rgba(255,255,255,0.18); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .t-btn { background: var(--panel); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; cursor: pointer; }
   .t-btn.active { background: var(--accent); border-color: #fff; }
-  .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 16px; max-width: 760px; width: 100%; margin: 0 auto; }
-  .c-btn { background: var(--panel); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 10px 6px; border-radius: 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; padding: 14px 16px; max-width: 960px; width: 100%; margin: 0 auto; flex: 1; }
-  .card { background: var(--panel); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 14px; }
-  .card h3 { font-size: 14px; margin-bottom: 6px; color: var(--accent); }
-  .card p { font-size: 12px; line-height: 1.45; opacity: 0.92; }
-  .terminal { background: rgba(8,10,16,0.92); border-top: 1px solid rgba(255,255,255,0.15); padding: 10px 16px; }
-  .term-inner { max-width: 960px; margin: 0 auto; }
+  .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 10px 16px; max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
+  .card { background: var(--panel); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .card h3 { font-size: 14px; color: var(--accent); word-break: break-word; }
+  .card p { font-size: 12px; opacity: 0.9; line-height: 1.4; }
+  .links { display: flex; gap: 8px; margin-top: 4px; }
+  .links a { background: var(--accent); color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+  .terminal { background: rgba(8,10,16,0.94); border-top: 1px solid rgba(255,255,255,0.16); padding: 10px 16px; }
+  .term-inner { max-width: 1100px; margin: 0 auto; }
   .term-out { font-family: monospace; font-size: 12px; color: var(--term); height: 74px; overflow-y: auto; margin-bottom: 8px; white-space: pre-wrap; }
   .term-in { display: flex; gap: 6px; }
   .term-in select, .term-in input { background: #18181b; border: 1px solid #3f3f46; color: #fff; padding: 8px; border-radius: 8px; font-family: monospace; font-size: 12px; }
@@ -47,11 +39,11 @@
 <body>
   <div class="top">
     <span id="clockTxt">--:--</span>
-    <span id="hwTxt">SAGA-CT v33.0 Multi-Theme Mesh</span>
+    <span>skyriekyuo • v35.0 Live Ecosystem OS</span>
   </div>
   <div class="island">
     <div id="dot" class="dot"></div>
-    <span id="bridgeTxt">Detecting Local Mesh Bridge...</span>
+    <span id="bridgeTxt">Connecting to Mesh...</span>
   </div>
   <div class="themes">
     <button class="t-btn" id="btn-default" onclick="setTheme('default')">iOS Dark</button>
@@ -60,21 +52,10 @@
     <button class="t-btn" id="btn-ubuntu" onclick="setTheme('ubuntu')">Ubuntu Linux</button>
     <button class="t-btn" id="btn-aquablue" onclick="setTheme('aquablue')">AquaBlue 3DS</button>
   </div>
-  <div class="controls">
-    <button class="c-btn" onclick="bridge('toggleFlashlight', true)">Torch On</button>
-    <button class="c-btn" onclick="bridge('openSettings', 'wifi')">Wi-Fi</button>
-    <button class="c-btn" onclick="bridge('openCamera')">Camera</button>
-    <button class="c-btn" onclick="window.open('https://github.com')">GitHub Hub</button>
-  </div>
-  <div class="cards">
-    <div class="card"><h3>Apple 4-Tier iOS</h3><p>checkm8 ARM64 Ubuntu chroot (iPhone 5s-X), Dopamine rootless, UTM Reverse-SSH, and Safari PWA.</p></div>
-    <div class="card"><h3>Android Native APK</h3><p>CATEGORY_HOME launcher, PackageManager app grid, Camera2 torch, and zero-Termux ADB port 8765 tunnel.</p></div>
-    <div class="card"><h3>Microsoft Mesh</h3><p>Windows RGH auto-boot service, WSL2 Ubuntu subsystem routing, and Xbox Dev Mode (11443) detection.</p></div>
-    <div class="card"><h3>Consoles & Handhelds</h3><p>3DS Luma/FBI sync, PS Vita 1GB internal FTP push, Switch Atmosphere, PSP ARK-4, and PS4 GoldHEN.</p></div>
-  </div>
+  <div class="repo-grid" id="repoGrid"></div>
   <div class="terminal">
     <div class="term-inner">
-      <div class="term-out" id="outBox">SAGA-CT Interactive Mesh Terminal Ready</div>
+      <div class="term-out" id="outBox">SAGA-CT v35.0 Interactive Mesh Terminal Ready</div>
       <div class="term-in">
         <select id="tSel">
           <option value="local">Local Host</option>
@@ -98,18 +79,37 @@
   }
   setTheme(localStorage.getItem("sagact_theme") || "default");
   setInterval(() => { document.getElementById("clockTxt").innerText = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }, 1000);
-  function bridge(fn, arg) { if (window.AndroidBridge && window.AndroidBridge[fn]) return arg !== undefined ? window.AndroidBridge[fn](arg) : window.AndroidBridge[fn](); }
+
+  async function loadAllRepos() {
+    const grid = document.getElementById("repoGrid");
+    try {
+      const res = await fetch("https://api.github.com/users/skyriekyuo/repos?per_page=100");
+      const repos = await res.json();
+      grid.innerHTML = "";
+      repos.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "card";
+        const pages = r.homepage || "https://skyriekyuo.github.io/" + r.name + "/";
+        div.innerHTML = <div><h3></h3><p></p></div><div class="links"><a href="" target="_blank">GitHub Repo</a><a href="" target="_blank">Live Site</a></div>;
+        grid.appendChild(div);
+      });
+    } catch (e) {
+      grid.innerHTML = <div class="card"><h3>skyriekyuo Ecosystem</h3><p>Open <a href="https://github.comskyriekyuo" style="color:#fff">https://github.comskyriekyuo</a></p></div>;
+    }
+  }
+
   async function probe() {
     try {
       const r = await fetch(apiBase + "/device-profile");
       const d = await r.json();
       document.getElementById("dot").classList.add("online");
-      document.getElementById("bridgeTxt").innerText = "Mesh Online • " + d.device;
+      document.getElementById("bridgeTxt").innerText = "Mesh Online • " + d.device + (d.tailscale_ip ? " • Tailscale: " + d.tailscale_ip : "");
     } catch (e) {
       document.getElementById("dot").classList.remove("online");
-      document.getElementById("bridgeTxt").innerText = "GitHub Pages Portal Mode (Run Deploy-SAGA-CT.ps1 locally)";
+      document.getElementById("bridgeTxt").innerText = "GitHub Pages Live Portal (Run Deploy-SAGA-CT.ps1 locally for terminal)";
     }
   }
+
   async function execCmd() {
     const cmd = document.getElementById("cIn").value.trim();
     const target = document.getElementById("tSel").value;
@@ -123,6 +123,8 @@
       document.getElementById("outBox").innerText = "Local bridge offline on 8765. Start saga_ubuntu_server.py on your host.";
     }
   }
+
+  loadAllRepos();
   probe();
 </script>
 </body>
