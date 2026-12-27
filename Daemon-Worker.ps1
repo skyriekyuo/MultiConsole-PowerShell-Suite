@@ -1,5 +1,4 @@
 ﻿$Workspace = "$env:USERPROFILE\Documents\GitHub"
-Add-Type -AssemblyName Windows.Networking
 while ($true) {
     try {
         $Profile = [Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime]::GetInternetConnectionProfile()
