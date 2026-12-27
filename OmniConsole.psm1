@@ -68,3 +68,26 @@ function Start-OmniQRServer {
 }
 Set-Alias -Name qr-serve -Value Start-OmniQRServer
 Export-ModuleMember -Function * -Alias *
+
+function Invoke-SaveSync {
+    param([string]$InputSave = "", [string]$Mode = "BackupEmulators")
+    & (Join-Path $PSScriptRoot "scripts\Convert-ConsoleSaves.ps1") -InputSave $InputSave -Mode $Mode
+}
+function Invoke-VerifyRoms {
+    param([string]$Folder = "$HOME\Downloads")
+    & (Join-Path $PSScriptRoot "scripts\Verify-RomHashes.ps1") -Folder $Folder
+}
+function Start-3DSWirelessStream {
+    $exe = Get-ChildItem "$HOME\ConsoleTools\Snickerstream" -Filter "Snickerstream*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($exe) { Start-Process $exe.FullName } else { Write-Warning "Snickerstream executable not found in $HOME\ConsoleTools\Snickerstream" }
+}
+function Start-SagaMobileHub {
+    $srv = "C:\Users\Adiako\Documents\GitHub\SAGA-CT-Ubuntu-iOS\saga_ubuntu_server.py"
+    if (Test-Path $srv) { python $srv } else { Write-Warning "saga_ubuntu_server.py not found." }
+}
+
+Set-Alias -Name save-sync   -Value Invoke-SaveSync
+Set-Alias -Name verify-roms -Value Invoke-VerifyRoms
+Set-Alias -Name stream-3ds  -Value Start-3DSWirelessStream
+Set-Alias -Name saga-hub    -Value Start-SagaMobileHub
+Export-ModuleMember -Function * -Alias *
