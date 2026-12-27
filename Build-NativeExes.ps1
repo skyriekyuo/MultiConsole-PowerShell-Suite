@@ -34,3 +34,4 @@ class AngelLauncher {
 Add-Type -TypeDefinition $OmniCs  -OutputAssembly (Join-Path $OutDir "omni.exe")  -OutputType ConsoleApplication
 Add-Type -TypeDefinition $AngelCs -OutputAssembly (Join-Path $OutDir "angel.exe") -OutputType WindowsApplication
 Write-Host "[COMPILED] Native omni.exe & angel.exe built in $OutDir" -ForegroundColor Green
+

@@ -28,7 +28,7 @@ if ($newCias.Count -gt 0) {
         python $py.FullName -b $boot9.FullName -m $movable.FullName --sd "$SdDrive\" @ciaPaths
     }
     New-Item -ItemType Directory -Path $archive -Force | Out-Null
-    $newCias | Move-Item -Destination "$archive\" -Force
+    $newCias | Copy-Item -Destination "$archive\" -Force
     Write-Host "Archived installed .cia file(s) to $archive." -ForegroundColor Green
 }
 
@@ -121,6 +121,7 @@ if (Test-Path $checklist) {
         git push origin master
     }
 }
+
 
 
 

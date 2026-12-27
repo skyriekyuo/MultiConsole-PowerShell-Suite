@@ -80,7 +80,7 @@ switch ($Platform) {
 
             $CiFinish = "${D}custom-install\cifinish.bin"
             if (($LASTEXITCODE -eq 0) -and (Test-Path $CiFinish) -and ((Get-Item $CiFinish).Length -gt 0)) {
-                Get-ChildItem "${D}cias","${D}FBI" -Filter *.cia -File | Where-Object { $_.Name -notin @("FBI.cia","3DSBank.cia") } | Remove-Item -Force
+# [DISABLED FOR SAFETY]                 Get-ChildItem "${D}cias","${D}FBI" -Filter *.cia -File | Where-Object { $_.Name -notin @("FBI.cia","3DSBank.cia") } | Remove-Item -Force
                 Write-Host "[VERIFIED] $CiFinish created ($((Get-Item $CiFinish).Length) bytes)! Eject $D -> run custom-install-finalize in Homebrew Launcher!" -ForegroundColor Green
             } else {
                 Write-Error "cifinish.bin was not created — .cia installers were preserved safely."
@@ -128,3 +128,4 @@ switch ($Platform) {
         }
     }
 }
+

@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$VitaIp = "",
     [string]$ThreeDsIp = "",
     [string]$SwitchIp = ""

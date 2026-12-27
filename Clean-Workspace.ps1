@@ -42,3 +42,4 @@ Get-ChildItem -Path $Workspace -Directory | Where-Object { Test-Path (Join-Path 
 
 $FreedMB = [math]::Round($FreedBytes / 1MB, 2)
 Write-Host "`n[CLEANUP COMPLETE] Freed $FreedMB MB and optimized all repositories!" -ForegroundColor Green
+

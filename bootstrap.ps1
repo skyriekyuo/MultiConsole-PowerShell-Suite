@@ -35,3 +35,4 @@ if ((Test-Path $modPath) -and ($PROFILE)) {
         Add-Content -Path $PROFILE -Value "`nImport-Module `"$modPath`" -Force" -Encoding UTF8
     }
 }
+

@@ -46,4 +46,5 @@ if ($patcherExe) {
 
 # Move any newly built patched .cia into D:\cias\
 Get-ChildItem $patchRoot, $holdDir -Filter "*English*.cia" -Recurse -File -ErrorAction SilentlyContinue |
-    Move-Item -Destination "$outCiaDir\" -Force
+    Copy-Item -Destination "$outCiaDir\" -Force
+

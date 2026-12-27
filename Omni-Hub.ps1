@@ -61,3 +61,4 @@ function Invoke-OmniAutoIngest {
         & $script -Platform $Platform -SdDrive $SdDrive
     }
 }
+
