@@ -50,3 +50,13 @@ function Get-Missing3DSTitles {
 Set-Alias -Name list-missing -Value Get-Missing3DSTitles
 Export-ModuleMember -Function * -Alias *
 
+
+function Publish-FleetReleases {
+    param(
+        [string]$Tag = "v3.0.0-pro-fleet",
+        [string]$Notes = "Pro Fleet Release: Non-destructive safety and full multi-console pro CFW plugins/overlays."
+    )
+    & (Join-Path $PSScriptRoot "scripts\Publish-FleetReleases.ps1") -Tag $Tag -Notes $Notes
+}
+Set-Alias -Name publish-releases -Value Publish-FleetReleases
+Export-ModuleMember -Function * -Alias *
