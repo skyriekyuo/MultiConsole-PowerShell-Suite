@@ -140,9 +140,7 @@ Export-ModuleMember -Function * -Alias *
 
 
 function Start-2009scapeHD {
-    $exe = @("$HOME\Games\2009scape\2009scape-launcher-sc.exe", "$HOME\Downloads\2009scape-launcher-sc.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-    if ($exe) { Start-Process $exe -WorkingDirectory (Split-Path $exe -Parent) }
-    else { Write-Warning "2009scape-launcher-sc.exe not found." }
+    & "$HOME\Games\2009scape\AutoPlay-2009scape.ps1"
 }
 
 function Backup-2009scapeSave {
@@ -158,3 +156,4 @@ function Backup-2009scapeSave {
 Set-Alias -Name play-2009scape   -Value Start-2009scapeHD
 Set-Alias -Name backup-2009scape -Value Backup-2009scapeSave
 Export-ModuleMember -Function * -Alias *
+
