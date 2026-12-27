@@ -1,0 +1,18 @@
+/* Sunset-Aqua 3D Holographic Overdrive Theme */
+:root { --aqua-glow: #00fff5; --sunset-pink: #ff50be; --deep-space: #070d1f; }
+body {
+    background: radial-gradient(circle at 50% 35%, #0d3b66 0%, #070d1f 65%, #030610 100%) !important;
+    color: #e6ffff !important;
+    text-shadow: 0 0 8px rgba(0, 255, 245, 0.35);
+}
+.card, .panel, section {
+    border: 1px solid rgba(0, 255, 245, 0.45) !important;
+    box-shadow: 0 0 24px rgba(0, 255, 245, 0.2), inset 0 0 18px rgba(255, 80, 190, 0.12) !important;
+    backdrop-filter: blur(14px);
+    transform: perspective(1000px) rotateX(0.6deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover, .panel:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-4px) scale(1.01);
+    box-shadow: 0 0 36px rgba(0, 255, 245, 0.55), 0 0 18px rgba(255, 80, 190, 0.4) !important;
+}
