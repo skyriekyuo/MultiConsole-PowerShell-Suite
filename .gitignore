@@ -1,4 +1,4 @@
-﻿*.nsp
+*.nsp
 *.nsz
 *.xci
 *.nca
@@ -46,3 +46,5 @@
 Thumbs.db
 
 *.exe
+__pycache__/
+*.py[cod]
