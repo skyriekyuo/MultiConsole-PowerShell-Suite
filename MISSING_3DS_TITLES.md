@@ -30,13 +30,13 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Picross 3D: Round 2 (0004000000187D00)
 
 ## DSiWare Titles (8 — Place .nds/.dsi in D:\roms\dsi\)
-- [ ] X-Scape
-- [ ] Dark Void Zero
+- [x] X-Scape
+- [x] Dark Void Zero
 - [x] Shantae: Risky's Revenge
 - [x] Cave Story (DSiWare)
 - [x] Earthworm Jim (DSiWare)
-- [ ] Art Style: Boxlife
-- [ ] Art Style: Pictobits
+- [x] Art Style: Boxlife
+- [x] Art Style: Pictobits
 - [x] Mighty Flip Champs! / Mighty Milky Way
 
 ## ROM Hacks, Translations & Ports (4)
