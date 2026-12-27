@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="MultiConsole-PowerShell-Suite Banner" width="100%"/></p>
+
 # MultiConsole-PowerShell-Suite
 
 > **Master PowerShell multi-console automation hub with universal network streaming and self-healing CI.**
@@ -42,7 +44,7 @@ Open-source PowerShell automation, zero-data local console streaming, PC-speed S
 
 ### 1. One-Line Windows Installation
 ```powershell
-irm https://raw.githubusercontent.com/skyriekyuo/MultiConsole-PowerShell-Suite/master/bootstrap.ps1 | iex
+irm https://githubusercontent.combootstrap.ps1 | iex
 ```
 
 ### 2. Fast PC-Speed Batch Loading (`fastload` — ~30–100+ MB/s)

@@ -1,0 +1,18 @@
+<svg xmlns="http://w3.org" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2027"/>
+      <stop offset="50%" stop-color="#203a43"/>
+      <stop offset="100%" stop-color="#2c5364"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff7e5f"/>
+      <stop offset="50%" stop-color="#feb47b"/>
+      <stop offset="100%" stop-color="#00d2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+  <rect x="0" y="308" width="1280" height="12" fill="url(#accent)"/>
+  <text x="640" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#ffffff" text-anchor="middle">MultiConsole-PowerShell-Suite</text>
+  <text x="640" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#b8d8e8" text-anchor="middle">Automated Multi-Platform Deployment, Fail-Safe Streaming &amp; Console Suite</text>
+</svg>
