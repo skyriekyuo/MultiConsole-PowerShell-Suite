@@ -124,3 +124,16 @@ function Backup-GitHubFleet {
 Set-Alias -Name omni-help    -Value Show-OmniHelp
 Set-Alias -Name backup-fleet -Value Backup-GitHubFleet
 Export-ModuleMember -Function * -Alias *
+
+function Update-LaptopWorkstation {
+    Write-Host "=== UPDATING LAPTOP EMULATORS, CLI TOOLS & MODULES ===" -ForegroundColor Cyan
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+        winget upgrade --all --silent --accept-package-agreements --accept-source-agreements
+    }
+    if (Get-Module -ListAvailable -Name Terminal-Icons) {
+        Update-Module -Name Terminal-Icons -ErrorAction SilentlyContinue
+    }
+    Write-Host "[COMPLETE] Laptop workstation tools & emulators are up to date!" -ForegroundColor Green
+}
+Set-Alias -Name update-laptop -Value Update-LaptopWorkstation
+Export-ModuleMember -Function * -Alias *
