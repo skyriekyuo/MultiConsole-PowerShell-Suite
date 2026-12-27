@@ -1,5 +1,15 @@
 # MultiConsole-PowerShell-Suite
 
+> **Master PowerShell multi-console automation hub with universal network streaming and self-healing CI.**
+
+- **Live Multi-Theme Web Portal:** [https://skyriekyuo.github.io/MultiConsole-PowerShell-Suite/](https://skyriekyuo.github.io/MultiConsole-PowerShell-Suite/)
+- **Step-by-Step Setup Guide:** [STEP_BY_STEP_GUIDE.md](./STEP_BY_STEP_GUIDE.md)
+- **Included UI Themes:** iOS Dark Glass | Sunset Aqua | J.A.R.V.I.S. Spatial | Ubuntu Linux | AquaBlue 3DS
+
+---
+
+# MultiConsole-PowerShell-Suite
+
 Open-source PowerShell automation, zero-data local console streaming, PC-speed SD/USB batch loading, and wireless OTA firmware updating maintained by **[skyriekyuo](https://github.com/skyriekyuo)**.
 
 - **Live Website & QR Code Hub:** [https://skyriekyuo.github.io/MultiConsole-PowerShell-Suite/](https://skyriekyuo.github.io/MultiConsole-PowerShell-Suite/)
