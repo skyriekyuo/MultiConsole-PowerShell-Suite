@@ -1,4 +1,4 @@
-﻿# Missing 3DS, DSiWare & ROM Hack Checklist (37 Titles)
+# Missing 3DS, DSiWare & ROM Hack Checklist (37 Titles)
 
 Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *The Great Ace Attorney 2* before running .\scripts\Patch-DGS2.ps1), then run .\scripts\Sync-3DSLibrary.ps1 and finalize on your 3DS via custom-install-finalize.
 
@@ -9,7 +9,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Professor Layton and the Azran Legacy (0004000000127900)
 - [x] Fire Emblem Awakening (00040000000A0500)
 - [x] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
-- [ ] Shin Megami Tensei IV (00040000000E5C00)
+- [x] Shin Megami Tensei IV (00040000000E5C00)
 - [ ] Shin Megami Tensei IV: Apocalypse (000400000019A200)
 - [ ] Shin Megami Tensei: Strange Journey Redux (00040000001CF600)
 - [ ] Shin Megami Tensei: Devil Survivor Overclocked (0004000000049600)
