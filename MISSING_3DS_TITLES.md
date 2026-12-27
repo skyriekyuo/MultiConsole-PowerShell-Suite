@@ -9,7 +9,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Professor Layton and the Azran Legacy (0004000000127900)
 - [x] Fire Emblem Awakening (00040000000A0500)
 - [x] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
-- [ ] Shin Megami Tensei IV (00040000000E5C00)
+- [x] Shin Megami Tensei IV (00040000000E5C00)
 - [x] Shin Megami Tensei IV: Apocalypse (00040000001A6B00)
 - [x] Shin Megami Tensei: Strange Journey Redux (00040000001CE100)
 - [x] Shin Megami Tensei: Devil Survivor Overclocked (000400000009C000)
