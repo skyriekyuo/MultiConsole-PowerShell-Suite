@@ -6,7 +6,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Phoenix Wright: Ace Attorney Trilogy (0004000000137E00)
 - [x] Apollo Justice: Ace Attorney (00040000001C6000)
 - [ ] The Great Ace Attorney 2: Resolve [JPN Base] (0004000000197100)
-- [ ] Professor Layton and the Azran Legacy (0004000000127900)
+- [x] Professor Layton and the Azran Legacy (0004000000127900)
 - [x] Fire Emblem Awakening (00040000000A0500)
 - [x] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
 - [ ] Shin Megami Tensei IV (00040000000E5C00)
@@ -27,7 +27,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Pushmo (0004000000068E00)
 - [x] Pocket Card Jockey (0004000000194800)
 - [x] Tetris Axis (0004000000043800)
-- [ ] Picross 3D: Round 2 (0004000000187D00)
+- [x] Picross 3D: Round 2 (0004000000187D00)
 
 ## DSiWare Titles (8 — Place .nds/.dsi in D:\roms\dsi\)
 - [ ] X-Scape
