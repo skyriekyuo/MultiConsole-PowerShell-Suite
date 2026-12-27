@@ -37,6 +37,7 @@ function Invoke-SortDrop {
 
 function Invoke-FetchPayloads {
     $hdr = @{ "User-Agent" = "SAGA-CT-v36" }
+    $apiBase = "https://github.com"
     $list = @(
         @{ R="Steveice10/FBI"; P="3ds"; M="FBI\.3dsx$" },
         @{ R="mtheall/ftpd"; P="3ds"; M="ftpd\.3dsx$" },
@@ -49,7 +50,7 @@ function Invoke-FetchPayloads {
     )
     foreach ($t in $list) {
         try {
-            $rel = Invoke-RestMethod "https://github.com" -Headers $hdr -TimeoutSec 10
+            $rel = Invoke-RestMethod ($apiBase + $t.R + "/releases/latest") -Headers $hdr -TimeoutSec 10
             $a = $rel.assets | Where-Object { $_.name -match $t.M } | Select-Object -First 1
             if ($a) {
                 $dst = Join-Path (Join-Path $StageRoot $t.P) $a.name
