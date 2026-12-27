@@ -55,7 +55,7 @@ switch ($Mode) {
     "StartDaemon" {
         $py = Join-Path $PSScriptRoot "saga_ubuntu_server.py"
         Start-Process -FilePath "python" -ArgumentList "`"$py`"" -WindowStyle Hidden
-        Start-Process "http://127.0.0"
+        Start-Sleep -Milliseconds 600; Start-Process "http://127.0.0"
         Write-Host "[DAEMON] Started http://127.0.0 and Stage :8080" -ForegroundColor Green
     }
 }
