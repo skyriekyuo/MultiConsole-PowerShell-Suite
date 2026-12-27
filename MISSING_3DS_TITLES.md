@@ -1,4 +1,4 @@
-# Missing 3DS, DSiWare & ROM Hack Checklist (37 Titles)
+﻿# Missing 3DS, DSiWare & ROM Hack Checklist (37 Titles)
 
 Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *The Great Ace Attorney 2* before running .\scripts\Patch-DGS2.ps1), then run .\scripts\Sync-3DSLibrary.ps1 and finalize on your 3DS via custom-install-finalize.
 
@@ -29,7 +29,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [ ] Tetris Axis (0004000000045000)
 - [ ] Picross 3D: Round 2 (000400000019B100)
 
-## DSiWare Titles (8 — Place .nds/.dsi in D:\roms\dsi\)
+## DSiWare Titles (8 â€” Place .nds/.dsi in D:\roms\dsi\)
 - [x] X-Scape
 - [x] Dark Void Zero
 - [x] Shantae: Risky's Revenge
