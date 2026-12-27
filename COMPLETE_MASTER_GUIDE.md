@@ -1,62 +1,80 @@
-# Complete Master Deployment, Fail-Safe & Bypass Guide
+# Complete Step-by-Step Master Guide: SAGA-CT Tri-OS & Multi-Console Suite
 
-Covers all three execution paths across MultiConsole-PowerShell-Suite, SAGA-CT-Ubuntu-iOS, Classic-ODE-Flashcart-Suite, Home-Console-Sunset-Aqua-Suite, Switch-Sunset-Aqua-Suite, PSVita-Sunset-Aqua-Suite, PSP-Sunset-Aqua-Suite, Universal-Retro-Modern-Suite, and skyriekyuo.
-
----
-
-## Pre-Flight Storage Requirements (Path A)
-
-| Platform | Required Filesystem | Partition & Cluster Rules |
-| :--- | :--- | :--- |
-| 3DS | FAT32 | MBR partition table; 32 KB cluster size (64 KB for 128 GB+ cards). |
-| Switch | FAT32 or exFAT | MBR; FAT32 caps single files at 4 GB (use DBI MTP/HTTP for larger titles). |
-| Xbox | NTFS | Grants ALL APPLICATION PACKAGES (S-1-15-2-1) read/execute via icacls. |
-| PlayStation | exFAT (PS2 OPL 1.2.0+ / PS4 / PS5) | MBR, single primary partition. PS4/PS5 cannot mount NTFS. |
-| VitaPSP | exFAT (SD2Vita) / FAT32 (PSP) | Flash zzBlank.img before formatting SD2Vita microSD cards to exFAT. |
-| RetroSD | FAT32 or exFAT | ROM partition (TF2 on dual-card handhelds, EASYROMS/ROMS on single-card). |
-| niche | FAT32 | MBR required for Dreamcast GDEMU, Saturn SAROO/Fenrir, PS1 xStation, Flipper Zero. |
+Zero Wrapper Apps. Zero APKs. Zero IPAs. Zero Termux.
+Built directly on the native hardware components, OS partitions, WSL2/Ubuntu Linux bridge (127.0.0.1:8765), and custom PowerShell automation across all 9 repositories.
 
 ---
 
-## Path A: Standard SD Card / USB Drive Transfer (Windows fastload)
+## Step 1: Start the SAGA-CT Native Core & Live HUD (127.0.0.1:8765)
 
-1. Insert your console microSD card or external USB drive into your Windows PC and confirm the drive letter.
-2. Run fastload (or fastload -Platform 3DS, Switch, Xbox, PlayStation, VitaPSP, RetroSD, or niche) in PowerShell (Admin for Xbox).
-3. Safely eject the drive and complete the console-side finalization step:
-   - **3DS:** Run custom-install-finalize in Homebrew Launcher to install tickets/seeds and consume cifinish.bin (3DSBank manages 300-title slots).
-   - **Switch:** Boot Atmosphere via hekate, open DBI -> Browse SD Card, mark files with X, and press A -> Start install.
-   - **Xbox:** Plug NTFS USB drive into Xbox (choose Media if prompted) and point RetroArch / XBSX2 / Dolphin to E:\Games\.
-   - **PlayStation:** Set BDM Start Mode to Auto and Default Menu to BDM Games in OPL (Save Changes) on PS2, or install root .pkg files (Base -> Update -> DLC) via GoldHEN / etaHEN Package Installer on PS4/PS5.
-   - **VitaPSP:** In VitaShell, press Triangle -> Refresh livearea and Refresh license database for NoNpDrm titles in ux0:app/ (or press Cross on .vpk files); PSP .iso/.cso files in ms0:/ISO/ load immediately on XMB.
-   - **RetroSD:** Boot your handheld and run Start -> Game Settings -> Update Games Lists (ArkOS/Batocera/Knulli) or Select -> Refresh all roms (OnionOS).
-   - **niche (ODEs & Flipper Zero):** Run GDMENUCardManager (Save Changes) before ejecting for GDEMU; SAROO / Fenrir, xStation, and Flipper Zero index staged files on boot (use Settings -> Storage -> Unmount SD Card on Flipper Zero).
+1. Open Windows PowerShell inside any suite folder (or C:\Users\Adiako\).
+2. Probe all connected storage drives, Android ADB devices, and USB buses:
+   .\SAGA-CT-Native-Core.ps1 -Mode ProbeAll
+3. Start the native bridge (http://127.0.0) and console HTTP staging server (http://127.0.0):
+   .\SAGA-CT-Native-Core.ps1 -Mode StartDaemon
+4. WSL2 / Ubuntu Linux Sync:
+   - Open Ubuntu in Windows Terminal or File Explorer (Linux sidebar icon) to share ~/SAGA-CT-Stage/ directly between Windows PowerShell and Ubuntu Linux.
 
 ---
 
-## Path B: Fail-Safe Bypass (When USB Drives, SD Readers, or Partitions Fail)
+## Step 2: Provision Any Phone Model (All Phone Models in One)
 
-When a console rejects a USB drive, an SD reader breaks, a file exceeds 4 GB on FAT32, or Windows cannot read a Linux EXT4 SD partition, deploy over Wi-Fi hotspot or USB-C OTG via SAGA-CT-Ubuntu-iOS (HTTP :8080 / FTP :2121):
+### A. Any Android Phone or Tablet (Android 8 - 16+, Zero Root / Zero Termux)
+1. Enable USB Debugging (Settings -> About phone -> tap Build number 7 times -> Developer options -> USB debugging) and connect via USB-C.
+2. Run PowerShell provisioning:
+   .\SAGA-CT-Native-Core.ps1 -Mode ProvisionAndroid
+3. PowerShell configures native system flags (max_phantom_processes), creates /sdcard/SAGA-CT-Stage, binds adb reverse tunnels (:8765 and :8080), and opens the Angel iOS / Sunset-Aqua HUD natively in the device browser.
 
-- **3DS (Broken SD Reader):** Push .cia files over Wi-Fi via ftpd (port 5000) to sdmc:/cias/ or stream via FBI Remote Install (http://PHONE_IP:8080/3ds/) and install in FBI.
-- **Switch (FAT32 > 4 GB or Unreadable SD):** Stream over USB-C via DBI -> Run MTP Responder or push over Wi-Fi via DBI HTTP Server; inject hekate/fusee over USB-C OTG WebUSB.
-- **Xbox (Unreadable USB or UWP Apps):** Upload .appx/.msixvc packages via Xbox Device Portal (https://XBOX_IP:11443 in Dev Mode) and transfer ROMs over Durango FTP (port 21) or Windows SMB.
-- **PlayStation (Unreadable USB / Slow PS2 USB 1.1):** Stream PS2 ISOs over Ethernet via OPL ETH/SMB, or host WebKit exploits on Ubuntu-iOS (port 8080), inject goldhen.bin/etaHEN.bin via netcat (port 9090/9021), and push PS4/PS5 .pkg files via Remote Package Installer (port 12800) or GoldHEN FTP (port 2121).
-- **VitaPSP (Broken SD2Vita / No PC):** Host offline HENlo / VitaDeploy on Ubuntu-iOS (port 8080), and press Select in VitaShell for direct USB or FTP (port 1337) transfers followed by Refresh livearea.
-- **RetroSD (Locked Linux EXT4 SD Partition):** Push ROMs over Wi-Fi from Ubuntu-iOS via Samba or SFTP (port 22), then run Update Games Lists.
-- **niche (Flipper Zero Without SD Reader):** Push .sub/.nfc/.ir/.txt assets over USB-C OTG or Bluetooth via the Flipper mobile app.
+### B. Any iPhone or iPad (from checkm8 iPhone 7 up to iPhone 17 Pro Max)
+- Tier 1 (checkm8 A7-A11 / palera1n & Dopamine A12-A16 on iOS 15.0-16.6.1):
+  1. Put the iPhone into DFU mode (on iPhone 7: hold Volume Down + Side button for 8 seconds, release Side button while holding Volume Down for 5 seconds; screen stays black).
+  2. Attach the Apple USB bus (05ac:) into WSL2/Ubuntu:
+     .\SAGA-CT-Native-Core.ps1 -Mode AttachUsbBus
+  3. Inside WSL2/Ubuntu, run palera1n -l, install Sileo + OpenSSH, then deploy the native ARM64 Ubuntu chroot & daemon over Wi-Fi SSH:
+     .\SAGA-CT-Native-Core.ps1 -Mode ProvisionIOS -IosHost <IPHONE_IP>
+- Tier 3 (Modern Unjailbroken iOS 17.0+ / iPhone 15-17+):
+  1. Enable Settings -> Privacy & Security -> Developer Mode.
+  2. Open http://<PC_LAN_IP>:8765/ in Safari and tap Share -> Add to Home Screen for full-screen native HUD control, WebDAV/SMB Files mounting, and SideStore + local anisette + loopback VPN JIT emulator acceleration.
 
 ---
 
-## Path C: Patched & Unjailbreakable Console Bypasses (When a Console Refuses Jailbreaks)
+## Step 3: Console & Handheld Deployment (3 Complete Execution Paths)
 
-When a console is on patched firmware or hardware that refuses standard jailbreaks, use these alternate entry points:
+### Path A: Standard SD Card / USB Drive Transfer (fastload Copy-Only Safe Mode)
+1. Verify Filesystem Before Copying:
+   - FAT32 (MBR, 32 KB / 64 KB clusters): 3DS, RetroSD, niche (GDEMU, SAROO/Fenrir, xStation, Flipper Zero).
+   - exFAT (MBR): Switch, VitaPSP (flash zzBlank.img first), PS2 (OPL 1.2.0+), PS4, PS5.
+   - NTFS: Xbox (fastload automatically applies ALL APPLICATION PACKAGES S-1-15-2-1 permissions via icacls).
+2. Run fastload (Copy-Only Safe Mode - Never Deletes Source Files):
+   fastload -Platform 3DS | Switch | Xbox | PlayStation | VitaPSP | RetroSD | niche
+3. Safely Eject & Complete Console Finalization:
+   - Nintendo 3DS: Open Homebrew Launcher -> run custom-install-finalize to install tickets/seeds and consume cifinish.bin (3DSBank rotates 300-title Home Menu slots).
+   - Nintendo Switch: Boot Atmosphere via hekate -> open DBI -> Browse SD Card -> mark .nsp/.xci/.nsz/.xcz files with X -> press A -> Start install.
+   - Xbox Series X|S & One: Plug NTFS USB drive into Xbox (select Media if prompted - never Format for Games & Apps) -> open RetroArch / XBSX2 / Dolphin -> load E:\Games\.
+   - PlayStation 2 / PS4 / PS5:
+     - PS2: In Open PS2 Loader (OPL) -> Settings, set BDM Start Mode = Auto and Default Menu = BDM Games, select OK -> Save Changes, and press Circle.
+     - PS4 / PS5: Enable GoldHEN or etaHEN -> Settings -> GoldHEN -> Debug Settings -> Package Installer -> install root .pkg files in strict order: Base Game -> Update -> DLC.
+   - PS Vita & PSP:
+     - PS Vita: Open VitaShell, navigate to the top-level partition list (ux0:, ur0:), and press Triangle -> Refresh livearea followed by Triangle -> Refresh license database for NoNpDrm games in ux0:app/ (or press Cross on .vpk files in ux0:vpk/).
+     - PSP: .iso and .cso files in ms0:/ISO/ appear immediately under Game -> Memory Stick on XMB.
+   - Retro Handhelds (RetroSD): Boot device and run Start -> Game Settings -> Update Games Lists (ArkOS / Batocera / Knulli) or Select -> Refresh all roms (OnionOS).
+   - Niche ODEs & Flipper Zero (niche):
+     - Dreamcast (GDEMU): Run GDMENUCardManager (Save Changes) on Windows before ejecting so 01/disc.gdi (MENU.GDI) indexes folders 02/, 03/, etc.
+     - Saturn (SAROO / Fenrir), PS1 (xStation) & Flipper Zero: Index staged files automatically on boot (always use Settings -> Storage -> Unmount SD Card on Flipper Zero).
 
-- **Xbox Series X|S & One (No Retail Jailbreak):** Activate official Xbox Dev Mode, open Xbox Device Portal (https://XBOX_IP:11443), and deploy RetroArch / XBSX2 / Dolphin (.appx/.msixvc) + Durango FTP over Wi-Fi.
-- **Patched Switch (Mariko V2 / Lite / OLED):** Use a hardware Picofly RP2040 glitch chip for Atmosphere CFW, or stage verified XCI + certificate sets onto a microSD card for a MIG Switch game-card emulator.
-- **PS4 & PS5 (Browser / WebKit Patched):** Burn a signed BD-JB (Blu-ray Java) disc to trigger userland/kernel chains without WebKit or USB drives, or use a resigned Lua save-game entry point.
-- **Unmodded PS2 (No Modchip / No FMCB Card):** Boot FreeDVDBoot from a burned DVD-R to launch uLaunchELF, install FreeMcBoot / FunTuna to a memory card, and stream ISOs over OPL SMB.
-- **3DS & PS Vita (Blocked Browser / PSN Nag):** Use MSET9 via System Settings -> Data Management on 3DS (11.17.0-50), or host HENlo + VitaDeploy locally on SAGA-CT Ubuntu-iOS (port 8080) for Vita 3.65-3.74.
-- **iOS Jailbreak & Sideload Mesh:**
-  - **A7-A11 (iPhone 5s - X):** Forward USB via usbipd (Windows) or USB-C OTG (Ubuntu-iOS), bootstrap palera1n, install OpenSSH, and push .deb tweaks/ROMs over Wi-Fi SSH.
-  - **A12-A16 (iOS 15.0 - 16.6.1):** Persist TrollStore + Dopamine, enable OpenSSH, and push .deb packages or ROMs over SSH/HTTP.
-  - **iPhone 15 / 16 / 17 (iOS 17.0+):** Sideload RetroArch / DolphiniOS / Folium over Wi-Fi via SideStore + Ubuntu-iOS local anisette daemon and enable JIT via local loopback VPN.
+### Path B: Fail-Safe Bypass (When USB Drives, SD Readers, or Partitions Fail)
+Stream directly over Wi-Fi hotspot or USB-C OTG from your SAGA-CT Daemon (http://<LAN_IP>:8080/<platform>/ or http://<LAN_IP>:8765/):
+- 3DS: Push .cia files over Wi-Fi via ftpd (port 5000) to sdmc:/cias/ or stream via FBI Remote Install (port 8080).
+- Switch: Stream files > 4 GB over USB-C via DBI -> Run MTP Responder or Wi-Fi DBI HTTP Server; inject hekate/fusee over USB-C OTG WebUSB.
+- Xbox: Upload UWP .appx/.msixvc packages + dependencies via Xbox Device Portal (https://<XBOX_IP>:11443 in Dev Mode) and transfer ROMs over Durango FTP (port 21) or Windows SMB.
+- PlayStation: Stream PS2 ISOs over Ethernet via OPL ETH/SMB, or inject goldhen.bin/etaHEN.bin via HUD (port 9090/9021) and push PS4/PS5 .pkg files via Remote Package Installer (port 12800) or GoldHEN FTP (port 2121).
+- VitaPSP: Host offline HENlo / VitaDeploy (port 8080) and transfer games via VitaShell USB / FTP (port 1337).
+- RetroSD: Push ROMs to locked Linux EXT4 SD partitions over Wi-Fi via Samba or SFTP (port 22).
+- niche: Push Flipper Zero assets over USB-C OTG or Bluetooth.
+
+### Path C: Patched & Unjailbreakable Console Bypasses (When a Console Refuses Jailbreaks)
+- Xbox Series X|S & One (No Retail Jailbreak): Enable official Xbox Dev Mode, open Xbox Device Portal (https://<XBOX_IP>:11443), and deploy RetroArch / XBSX2 / Dolphin + Durango FTP over Wi-Fi.
+- Patched Switch (Mariko V2 / Lite / OLED): Install a hardware Picofly RP2040 glitch chip for Atmosphere CFW, or stage verified XCI + certificate sets onto a microSD card for a MIG Switch slot emulator.
+- PS4 & PS5 (Browser / WebKit Patched): Burn a signed BD-JB (Blu-ray Java) disc to trigger userland/kernel chains without WebKit or USB drives, or use a resigned Lua save-game entry point.
+- Unmodded PS2 (No Modchip / No FMCB Card): Boot FreeDVDBoot from a burned DVD-R to launch uLaunchELF, install FreeMcBoot / FunTuna to a memory card, and stream ISOs over OPL SMB.
+- 3DS & PS Vita (Blocked Browser / PSN Nag): Use MSET9 via System Settings -> Data Management on 3DS (11.17.0-50), or host local HENlo + VitaDeploy (port 8080) on Vita 3.65-3.74.
