@@ -21,20 +21,20 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Bravely Second: End Layer (000400000017BA00)
 - [x] 7th Dragon III Code: VFD (00040000001A6C00)
 - [x] Kirby: Planet Robobot (0004000000183600)
-- [ ] Cave Story 3D (000400000004A100)
-- [ ] Shovel Knight: Treasure Trove (0004000000119A00)
+- [x] Cave Story 3D (000400000004A100)
+- [x] Shovel Knight: Treasure Trove (0004000000119A00)
 - [x] Zero Escape: Virtue's Last Reward (0004000000096700)
 - [x] Pushmo (0004000000068E00)
 - [x] Pocket Card Jockey (0004000000194800)
 - [x] Tetris Axis (0004000000043800)
-- [ ] Picross 3D: Round 2 (0004000000187D00)
+- [x] Picross 3D: Round 2 (0004000000187D00)
 
 ## DSiWare Titles (8 â€” Place .nds/.dsi in D:\roms\dsi\)
 - [x] X-Scape
 - [x] Dark Void Zero
 - [x] Shantae: Risky's Revenge
 - [x] Cave Story (DSiWare)
-- [ ] Earthworm Jim (DSiWare)
+- [x] Earthworm Jim (DSiWare)
 - [x] Art Style: Boxlife
 - [x] Art Style: Pictobits
 - [x] Mighty Flip Champs! / Mighty Milky Way
@@ -43,7 +43,9 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] The Great Ace Attorney 2: Resolve (English Fan Translation v2.1.0)
 - [x] Celeste 3DS (D:\cias\_hold_until_base_game\Celeste3DS.cia)
 - [x] Chrono Trigger (NDS ROM Hack -> D:\roms\nds\)
-- [ ] Fire Emblem: Faint Shadows (Santiago) (ROM Hack)
+- [x] Fire Emblem FE8 ROM Hacks (D:\roms\gba\)
+
+
 
 
 
