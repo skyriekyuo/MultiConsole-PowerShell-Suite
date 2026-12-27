@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SAGA-CT v36.0 AI & Voice Mesh OS</title>
+<title>SAGA-CT v37.0 Ultimate Spatial Mesh OS</title>
 <style>
   :root { --bg: radial-gradient(circle at top, #182848 0%, #090d16 100%); --accent: #0a84ff; --panel: rgba(255,255,255,0.11); --term: #32d74b; }
   body.theme-sunset { --bg: linear-gradient(135deg, #2b1055 0%, #7597de 55%, #ff7e5f 100%); --accent: #ff7e5f; --panel: rgba(15,10,30,0.48); --term: #ffd166; }
@@ -22,8 +22,9 @@
   .pill { background: var(--panel); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; cursor: pointer; }
   .pill.active { background: var(--accent); border-color: #fff; }
   .nodes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 0 12px 8px; font-size: 11px; }
-  .node-tag { background: rgba(0,0,0,0.45); padding: 4px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
-  .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 8px 16px; max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
+  .node-tag { background: rgba(0,0,0,0.48); padding: 4px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+  .dropzone { max-width: 1100px; width: calc(100% - 32px); margin: 0 auto 10px; border: 1px dashed rgba(255,255,255,0.35); border-radius: 14px; padding: 10px; text-align: center; font-size: 12px; background: rgba(0,0,0,0.28); cursor: pointer; }
+  .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 4px 16px 12px; max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
   .card { background: var(--panel); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
   .card h3 { font-size: 14px; color: var(--accent); }
   .card p { font-size: 12px; opacity: 0.9; line-height: 1.4; }
@@ -31,7 +32,7 @@
   .links a { background: var(--accent); color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; }
   .terminal { background: rgba(8,10,16,0.95); border-top: 1px solid rgba(255,255,255,0.16); padding: 10px 16px; }
   .term-inner { max-width: 1100px; margin: 0 auto; }
-  .term-out { font-family: monospace; font-size: 12px; color: var(--term); height: 74px; overflow-y: auto; margin-bottom: 8px; white-space: pre-wrap; }
+  .term-out { font-family: monospace; font-size: 12px; color: var(--term); height: 76px; overflow-y: auto; margin-bottom: 8px; white-space: pre-wrap; }
   .term-in { display: flex; gap: 6px; }
   .term-in select, .term-in input { background: #18181b; border: 1px solid #3f3f46; color: #fff; padding: 8px; border-radius: 8px; font-family: monospace; font-size: 12px; }
   .term-in input { flex: 1; }
@@ -41,7 +42,7 @@
 <body>
   <div class="top">
     <span id="clockTxt">--:--</span>
-    <span>skyriekyuo • v36.0 Voice & AI Mesh OS</span>
+    <span>skyriekyuo • v37.0 Ultimate Spatial Mesh OS</span>
   </div>
   <div class="island" onclick="startVoice()">
     <div id="dot" class="dot"></div>
@@ -56,10 +57,14 @@
     <button class="pill" onclick="startVoice()">Voice Mic</button>
   </div>
   <div class="nodes" id="nodeBar"></div>
+  <div class="dropzone" onclick="document.getElementById('filePick').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+    Cross-Device Mesh Dropzone: Tap or Drag & Drop .vpk / .cia / .nsp / .iso / .deb here to send straight to PC Stage
+    <input type="file" id="filePick" style="display:none" onchange="uploadFile(this.files[0])">
+  </div>
   <div class="repo-grid" id="repoGrid"></div>
   <div class="terminal">
     <div class="term-inner">
-      <div class="term-out" id="outBox">SAGA-CT v36.0 Terminal & AI Copilot Ready (Type a command or plain English)</div>
+      <div class="term-out" id="outBox">SAGA-CT v37.0 Terminal & AI Copilot Ready</div>
       <div class="term-in">
         <select id="tSel">
           <option value="local">Local Host</option>
@@ -89,7 +94,7 @@
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { document.getElementById("outBox").innerText = "Voice recognition unavailable in this browser."; return; }
     const rec = new SR();
-    document.getElementById("bridgeTxt").innerText = "Listening for command...";
+    document.getElementById("bridgeTxt").innerText = "Listening for voice command...";
     rec.onresult = (e) => {
       const spoken = e.results[0][0].transcript;
       document.getElementById("cIn").value = spoken;
@@ -100,6 +105,23 @@
       else execCmd("/ai");
     };
     rec.start();
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    if (e.dataTransfer.files.length > 0) uploadFile(e.dataTransfer.files[0]);
+  }
+
+  async function uploadFile(file) {
+    if (!file) return;
+    document.getElementById("outBox").innerText = "Uploading " + file.name + " to Mesh Dropzone...";
+    try {
+      const r = await fetch(apiBase + "/upload", { method: "POST", headers: { "X-Filename": file.name }, body: file });
+      const d = await r.json();
+      document.getElementById("outBox").innerText = "[UPLOADED] " + d.file + " -> " + d.saved_to;
+    } catch (e) {
+      document.getElementById("outBox").innerText = "Upload failed: Local bridge offline on 8765.";
+    }
   }
 
   async function loadAllRepos() {
@@ -123,7 +145,7 @@
       const r = await fetch(apiBase + "/health");
       const d = await r.json();
       document.getElementById("dot").classList.add("online");
-      document.getElementById("bridgeTxt").innerText = "Mesh Online • " + d.version + " (Tap for Voice)";
+      document.getElementById("bridgeTxt").innerText = "Mesh Online • " + d.version + (d.tailscale_ip ? " • Tailscale: " + d.tailscale_ip : "");
       const nb = document.getElementById("nodeBar");
       nb.innerHTML = Object.entries(d.nodes || {}).map(([k, v]) => <span class="node-tag"> </span>).join("");
     } catch (e) {
