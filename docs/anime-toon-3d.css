@@ -1,0 +1,20 @@
+/* Anime-Toon 3D Interactive Cel-Shaded Overdrive */
+@keyframes speedPulse { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+body {
+    background: linear-gradient(135deg, #0e183a 0%, #0091d7 45%, #00e1dc 75%, #ff6eaf 100%) !important;
+    background-size: 250% 250% !important;
+    animation: speedPulse 14s ease infinite !important;
+    color: #0f1223 !important;
+}
+.card, .panel, section {
+    background: rgba(245, 252, 255, 0.92) !important;
+    border: 3px solid #0f1223 !important;
+    box-shadow: 7px 7px 0px #0f1223 !important;
+    border-radius: 14px !important;
+    transform: perspective(900px) rotateY(-1deg);
+    transition: transform 0.2s cubic-bezier(.17,.67,.35,1.35), box-shadow 0.2s ease !important;
+}
+.card:hover, .panel:hover {
+    transform: perspective(900px) rotateY(0deg) translate(-3px, -5px) scale(1.015) !important;
+    box-shadow: 11px 11px 0px #ff50be !important;
+}
