@@ -91,3 +91,36 @@ Set-Alias -Name verify-roms -Value Invoke-VerifyRoms
 Set-Alias -Name stream-3ds  -Value Start-3DSWirelessStream
 Set-Alias -Name saga-hub    -Value Start-SagaMobileHub
 Export-ModuleMember -Function * -Alias *
+
+function Show-OmniHelp {
+    Write-Host "`n================ OMNI-CONSOLE WORKSTATION COMMANDS ================" -ForegroundColor Cyan
+    @(
+        [PSCustomObject]@{ Command = "omni";             Purpose = "Launch Master Multi-Console Control Hub" },
+        [PSCustomObject]@{ Command = "fastload";         Purpose = "High-speed PC-to-SD/USB batch game installer" },
+        [PSCustomObject]@{ Command = "qr-serve";         Purpose = "Wi-Fi QR code & HTTP file beam server (0 MB data)" },
+        [PSCustomObject]@{ Command = "save-sync";        Purpose = "Back up & convert saves (64KB <-> 128KB GBA, Emulators)" },
+        [PSCustomObject]@{ Command = "verify-roms";      Purpose = "Scan CRC32 & MD5 hashes for No-Intro / RetroAchievements" },
+        [PSCustomObject]@{ Command = "stream-3ds";       Purpose = "Launch Snickerstream wireless 3DS screen viewer" },
+        [PSCustomObject]@{ Command = "saga-hub";         Purpose = "Start SAGA-CT web server for iPhone/iPad/Android" },
+        [PSCustomObject]@{ Command = "turnkey-3ds";      Purpose = "Build a complete native 3DS SD card from scratch" },
+        [PSCustomObject]@{ Command = "sync-homebrew";    Purpose = "Update 3DS homebrew & sync Libretro box art" },
+        [PSCustomObject]@{ Command = "sync-upgrades";    Purpose = "Fetch pro CFW overlays & plugins across all consoles" },
+        [PSCustomObject]@{ Command = "publish-releases"; Purpose = "Build & publish tagged GitHub Releases across all 9 repos" },
+        [PSCustomObject]@{ Command = "backup-fleet";     Purpose = "Save timestamped ZIP snapshots of all 9 local GitHub repos" }
+    ) | Format-Table -AutoSize
+}
+
+function Backup-GitHubFleet {
+    $stamp = Get-Date -Format "yyyyMMdd_HHmm"
+    $dest  = "$HOME\ConsoleSaves\RepoBackups\Fleet_$stamp"
+    New-Item -ItemType Directory -Path $dest -Force | Out-Null
+    Get-ChildItem "C:\Users\Adiako\Documents\GitHub" -Directory | Where-Object { Test-Path "$($_.FullName)\.git" } | ForEach-Object {
+        $z = Join-Path $dest "$($_.Name).zip"
+        git -C $_.FullName archive --format=zip --output=$z HEAD
+    }
+    Write-Host "[BACKUP COMPLETE] All 9 repositories archived to $dest" -ForegroundColor Green
+}
+
+Set-Alias -Name omni-help    -Value Show-OmniHelp
+Set-Alias -Name backup-fleet -Value Backup-GitHubFleet
+Export-ModuleMember -Function * -Alias *
