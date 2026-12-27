@@ -5,7 +5,7 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 ## Retail Nintendo 3DS Games (25)
 - [x] Phoenix Wright: Ace Attorney Trilogy (0004000000137E00)
 - [x] Apollo Justice: Ace Attorney (00040000001C6000)
-- [ ] The Great Ace Attorney 2: Resolve [JPN Base] (0004000000197100)
+- [x] The Great Ace Attorney 2: Resolve [JPN Base] (0004000000197100)
 - [x] Professor Layton and the Azran Legacy (0004000000127900)
 - [x] Fire Emblem Awakening (00040000000A0500)
 - [x] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
