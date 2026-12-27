@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SAGA-CT v35.0 Universal Ecosystem OS</title>
+<title>SAGA-CT v36.0 AI & Voice Mesh OS</title>
 <style>
   :root { --bg: radial-gradient(circle at top, #182848 0%, #090d16 100%); --accent: #0a84ff; --panel: rgba(255,255,255,0.11); --term: #32d74b; }
   body.theme-sunset { --bg: linear-gradient(135deg, #2b1055 0%, #7597de 55%, #ff7e5f 100%); --accent: #ff7e5f; --panel: rgba(15,10,30,0.48); --term: #ffd166; }
@@ -15,47 +15,51 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
   .top { display: flex; justify-content: space-between; padding: 10px 18px; font-size: 12px; font-weight: 600; }
-  .island { margin: 4px auto 8px; background: rgba(0,0,0,0.86); border-radius: 22px; padding: 8px 18px; display: flex; align-items: center; gap: 10px; font-size: 12px; border: 1px solid rgba(255,255,255,0.16); }
+  .island { margin: 4px auto 8px; background: rgba(0,0,0,0.88); border-radius: 22px; padding: 8px 18px; display: flex; align-items: center; gap: 10px; font-size: 12px; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; }
   .dot.online { background: #34c759; box-shadow: 0 0 10px #34c759; }
-  .themes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 4px 12px 10px; }
-  .t-btn { background: var(--panel); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; cursor: pointer; }
-  .t-btn.active { background: var(--accent); border-color: #fff; }
-  .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 10px 16px; max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
+  .bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 4px 12px 8px; }
+  .pill { background: var(--panel); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .pill.active { background: var(--accent); border-color: #fff; }
+  .nodes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 0 12px 8px; font-size: 11px; }
+  .node-tag { background: rgba(0,0,0,0.45); padding: 4px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+  .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 8px 16px; max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
   .card { background: var(--panel); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-  .card h3 { font-size: 14px; color: var(--accent); word-break: break-word; }
+  .card h3 { font-size: 14px; color: var(--accent); }
   .card p { font-size: 12px; opacity: 0.9; line-height: 1.4; }
   .links { display: flex; gap: 8px; margin-top: 4px; }
   .links a { background: var(--accent); color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; }
-  .terminal { background: rgba(8,10,16,0.94); border-top: 1px solid rgba(255,255,255,0.16); padding: 10px 16px; }
+  .terminal { background: rgba(8,10,16,0.95); border-top: 1px solid rgba(255,255,255,0.16); padding: 10px 16px; }
   .term-inner { max-width: 1100px; margin: 0 auto; }
   .term-out { font-family: monospace; font-size: 12px; color: var(--term); height: 74px; overflow-y: auto; margin-bottom: 8px; white-space: pre-wrap; }
   .term-in { display: flex; gap: 6px; }
   .term-in select, .term-in input { background: #18181b; border: 1px solid #3f3f46; color: #fff; padding: 8px; border-radius: 8px; font-family: monospace; font-size: 12px; }
   .term-in input { flex: 1; }
-  .term-in button { background: var(--accent); color: #fff; border: none; padding: 0 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .term-in button { background: var(--accent); color: #fff; border: none; padding: 0 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
   <div class="top">
     <span id="clockTxt">--:--</span>
-    <span>skyriekyuo • v35.0 Live Ecosystem OS</span>
+    <span>skyriekyuo • v36.0 Voice & AI Mesh OS</span>
   </div>
-  <div class="island">
+  <div class="island" onclick="startVoice()">
     <div id="dot" class="dot"></div>
-    <span id="bridgeTxt">Connecting to Mesh...</span>
+    <span id="bridgeTxt">Tap Island for Voice Command • Probing Mesh...</span>
   </div>
-  <div class="themes">
-    <button class="t-btn" id="btn-default" onclick="setTheme('default')">iOS Dark</button>
-    <button class="t-btn" id="btn-sunset" onclick="setTheme('sunset')">Sunset Aqua</button>
-    <button class="t-btn" id="btn-jarvis" onclick="setTheme('jarvis')">J.A.R.V.I.S.</button>
-    <button class="t-btn" id="btn-ubuntu" onclick="setTheme('ubuntu')">Ubuntu Linux</button>
-    <button class="t-btn" id="btn-aquablue" onclick="setTheme('aquablue')">AquaBlue 3DS</button>
+  <div class="bar">
+    <button class="pill" id="btn-default" onclick="setTheme('default')">iOS Dark</button>
+    <button class="pill" id="btn-sunset" onclick="setTheme('sunset')">Sunset Aqua</button>
+    <button class="pill" id="btn-jarvis" onclick="setTheme('jarvis')">J.A.R.V.I.S.</button>
+    <button class="pill" id="btn-ubuntu" onclick="setTheme('ubuntu')">Ubuntu Linux</button>
+    <button class="pill" id="btn-aquablue" onclick="setTheme('aquablue')">AquaBlue 3DS</button>
+    <button class="pill" onclick="startVoice()">Voice Mic</button>
   </div>
+  <div class="nodes" id="nodeBar"></div>
   <div class="repo-grid" id="repoGrid"></div>
   <div class="terminal">
     <div class="term-inner">
-      <div class="term-out" id="outBox">SAGA-CT v35.0 Interactive Mesh Terminal Ready</div>
+      <div class="term-out" id="outBox">SAGA-CT v36.0 Terminal & AI Copilot Ready (Type a command or plain English)</div>
       <div class="term-in">
         <select id="tSel">
           <option value="local">Local Host</option>
@@ -63,8 +67,9 @@
           <option value="android">Android ADB</option>
           <option value="iphone">Jailbroken iPhone</option>
         </select>
-        <input type="text" id="cIn" placeholder="uname -a" onkeydown="if(event.key==='Enter') execCmd()">
-        <button onclick="execCmd()">RUN</button>
+        <input type="text" id="cIn" placeholder="check storage space or uname -a" onkeydown="if(event.key==='Enter') execCmd('/ai')">
+        <button onclick="execCmd('/ai')">AI RUN</button>
+        <button onclick="execCmd('/')">RAW</button>
       </div>
     </div>
   </div>
@@ -72,13 +77,30 @@
   const apiBase = window.location.protocol.startsWith("http") && window.location.port === "8765" ? window.location.origin : "http://127.0.0.1:8765";
   function setTheme(name) {
     document.body.className = name === "default" ? "" : "theme-" + name;
-    document.querySelectorAll(".t-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
     const el = document.getElementById("btn-" + name);
     if (el) el.classList.add("active");
     localStorage.setItem("sagact_theme", name);
   }
   setTheme(localStorage.getItem("sagact_theme") || "default");
   setInterval(() => { document.getElementById("clockTxt").innerText = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }, 1000);
+
+  function startVoice() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { document.getElementById("outBox").innerText = "Voice recognition unavailable in this browser."; return; }
+    const rec = new SR();
+    document.getElementById("bridgeTxt").innerText = "Listening for command...";
+    rec.onresult = (e) => {
+      const spoken = e.results[0][0].transcript;
+      document.getElementById("cIn").value = spoken;
+      if (spoken.toLowerCase().includes("jarvis")) setTheme("jarvis");
+      else if (spoken.toLowerCase().includes("sunset")) setTheme("sunset");
+      else if (spoken.toLowerCase().includes("ubuntu")) setTheme("ubuntu");
+      else if (spoken.toLowerCase().includes("aqua")) setTheme("aquablue");
+      else execCmd("/ai");
+    };
+    rec.start();
+  }
 
   async function loadAllRepos() {
     const grid = document.getElementById("repoGrid");
@@ -90,42 +112,43 @@
         const div = document.createElement("div");
         div.className = "card";
         const pages = r.homepage || "https://skyriekyuo.github.io/" + r.name + "/";
-        div.innerHTML = <div><h3></h3><p></p></div><div class="links"><a href="" target="_blank">GitHub Repo</a><a href="" target="_blank">Live Site</a></div>;
+        div.innerHTML = <div><h3></h3><p></p></div><div class="links"><a href="" target="_blank">GitHub</a><a href="" target="_blank">Live Site</a></div>;
         grid.appendChild(div);
       });
-    } catch (e) {
-      grid.innerHTML = <div class="card"><h3>skyriekyuo Ecosystem</h3><p>Open <a href="https://github.comskyriekyuo" style="color:#fff">https://github.comskyriekyuo</a></p></div>;
-    }
+    } catch (e) {}
   }
 
-  async function probe() {
+  async function refreshTelemetry() {
     try {
-      const r = await fetch(apiBase + "/device-profile");
+      const r = await fetch(apiBase + "/health");
       const d = await r.json();
       document.getElementById("dot").classList.add("online");
-      document.getElementById("bridgeTxt").innerText = "Mesh Online • " + d.device + (d.tailscale_ip ? " • Tailscale: " + d.tailscale_ip : "");
+      document.getElementById("bridgeTxt").innerText = "Mesh Online • " + d.version + " (Tap for Voice)";
+      const nb = document.getElementById("nodeBar");
+      nb.innerHTML = Object.entries(d.nodes || {}).map(([k, v]) => <span class="node-tag"> </span>).join("");
     } catch (e) {
       document.getElementById("dot").classList.remove("online");
-      document.getElementById("bridgeTxt").innerText = "GitHub Pages Live Portal (Run Deploy-SAGA-CT.ps1 locally for terminal)";
+      document.getElementById("bridgeTxt").innerText = "GitHub Pages Live Portal (Tap Island for Voice)";
     }
   }
 
-  async function execCmd() {
+  async function execCmd(route) {
     const cmd = document.getElementById("cIn").value.trim();
     const target = document.getElementById("tSel").value;
     if (!cmd) return;
-    document.getElementById("outBox").innerText = "$ [" + target + "] " + cmd + "\nRunning...";
+    document.getElementById("outBox").innerText = "$ [" + target + "] " + cmd + "\nExecuting...";
     try {
-      const r = await fetch(apiBase + "/", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({target, cmd}) });
+      const r = await fetch(apiBase + route, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({target, cmd}) });
       const d = await r.json();
-      document.getElementById("outBox").innerText = d.output || JSON.stringify(d);
+      document.getElementById("outBox").innerText = (d.executed ? "> " + d.executed + "\n" : "") + (d.output || JSON.stringify(d));
     } catch (e) {
       document.getElementById("outBox").innerText = "Local bridge offline on 8765. Start saga_ubuntu_server.py on your host.";
     }
   }
 
   loadAllRepos();
-  probe();
+  refreshTelemetry();
+  setInterval(refreshTelemetry, 6000);
 </script>
 </body>
 </html>
