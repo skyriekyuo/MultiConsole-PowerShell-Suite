@@ -62,6 +62,7 @@ function Start-AngelDaemonCore {
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/><link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;SAGA-CT Tri-OS&quot;,&quot;short_name&quot;:&quot;SAGA-CT&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0b1120&quot;,&quot;theme_color&quot;:&quot;#0b1120&quot;}"/>
 <title>SAGA-CT v31.0</title>
 <style>
   :root{--bg:#0b1120;--card:#151f32;--border:#26354d;--accent:#38bdf8;--text:#f8fafc}
