@@ -40,7 +40,7 @@ switch ($Mode) {
     }
     "AttachUsbBus" {
         if (-not (Get-Command usbipd -ErrorAction SilentlyContinue)) { Write-Warning "usbipd not installed."; return }
-        $line = usbipd list 2>$null | Where-Object { $_ -match "Apple|DFU|Recovery|Nintendo|APX|05ac:|0955:" } | Select-Object -First 1
+        $line = usbipd list 2>$null | Where-Object { $_ -match "05ac:|0955:7321" } | Select-Object -First 1
         if ($line -match "^(\d+-\d+)") {
             usbipd bind --busid $Matches[1]
             usbipd attach --wsl --busid $Matches[1]
