@@ -10,30 +10,30 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 - [x] Fire Emblem Awakening (00040000000A0500)
 - [x] Fire Emblem Echoes: Shadows of Valentia (00040000001B4000)
 - [x] Shin Megami Tensei IV (00040000000E5C00)
-- [ ] Shin Megami Tensei IV: Apocalypse (000400000019A200)
-- [ ] Shin Megami Tensei: Strange Journey Redux (00040000001CF600)
-- [ ] Shin Megami Tensei: Devil Survivor Overclocked (0004000000049600)
-- [ ] Etrian Odyssey 2 Untold: The Fafnir Knight (0004000000134500)
-- [ ] Etrian Odyssey V: Beyond the Myth (00040000001BF200)
-- [ ] Etrian Odyssey Nexus (00040000001DB800)
-- [ ] Radiant Historia: Perfect Chronology (00040000001CFB00)
+- [x] Shin Megami Tensei IV: Apocalypse (00040000001A6B00)
+- [x] Shin Megami Tensei: Strange Journey Redux (00040000001CE100)
+- [x] Shin Megami Tensei: Devil Survivor Overclocked (000400000009C000)
+- [x] Etrian Odyssey 2 Untold: The Fafnir Knight (000400000015F200)
+- [x] Etrian Odyssey V: Beyond the Myth (00040000001C5100)
+- [x] Etrian Odyssey Nexus (00040000001D4E00)
+- [x] Radiant Historia: Perfect Chronology (00040000001C8F00)
 - [x] Dragon Quest VII: Fragments of the Forgotten Past (000400000018EF00)
 - [x] Bravely Second: End Layer (000400000017BA00)
-- [ ] 7th Dragon III Code: VFD (000400000018ED00)
+- [x] 7th Dragon III Code: VFD (00040000001A6C00)
 - [x] Kirby: Planet Robobot (0004000000183600)
-- [ ] Cave Story 3D (0004000000060900)
-- [ ] Shovel Knight (0004000000112200)
-- [ ] Zero Escape: Virtue's Last Reward (000400000009A500)
-- [ ] Pushmo (0004000000075A00)
-- [ ] Pocket Card Jockey (0004000000189800)
-- [ ] Tetris Axis (0004000000045000)
-- [ ] Picross 3D: Round 2 (000400000019B100)
+- [ ] Cave Story 3D (000400000004A100)
+- [ ] Shovel Knight: Treasure Trove (0004000000119A00)
+- [x] Zero Escape: Virtue's Last Reward (0004000000096700)
+- [x] Pushmo (0004000000068E00)
+- [x] Pocket Card Jockey (0004000000194800)
+- [x] Tetris Axis (0004000000043800)
+- [ ] Picross 3D: Round 2 (0004000000187D00)
 
 ## DSiWare Titles (8 â€” Place .nds/.dsi in D:\roms\dsi\)
 - [x] X-Scape
 - [x] Dark Void Zero
 - [x] Shantae: Risky's Revenge
-- [ ] Cave Story (DSiWare)
+- [x] Cave Story (DSiWare)
 - [ ] Earthworm Jim (DSiWare)
 - [x] Art Style: Boxlife
 - [x] Art Style: Pictobits
@@ -42,5 +42,9 @@ Drop dumped .cia backups into D:\cias\ (or D:\cias\_hold_until_base_game\ for *T
 ## ROM Hacks, Translations & Ports (4)
 - [x] The Great Ace Attorney 2: Resolve (English Fan Translation v2.1.0)
 - [x] Celeste 3DS (D:\cias\_hold_until_base_game\Celeste3DS.cia)
-- [ ] Chrono Trigger (NDS ROM Hack -> D:\roms\nds\)
+- [x] Chrono Trigger (NDS ROM Hack -> D:\roms\nds\)
 - [ ] Fire Emblem: Faint Shadows (Santiago) (ROM Hack)
+
+
+
+
