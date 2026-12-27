@@ -61,3 +61,10 @@ function Publish-FleetReleases {
 Set-Alias -Name publish-releases -Value Publish-FleetReleases
 Export-ModuleMember -Function * -Alias *
 
+
+function Start-OmniQRServer {
+    param([string]$Folder = "$HOME\Downloads", [int]$Port = 8080)
+    & (Join-Path $PSScriptRoot "scripts\Serve-ConsoleHub.ps1") -Folder $Folder -Port $Port
+}
+Set-Alias -Name qr-serve -Value Start-OmniQRServer
+Export-ModuleMember -Function * -Alias *
