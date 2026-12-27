@@ -1,4 +1,4 @@
-$ModuleRoot = $PSScriptRoot
+﻿$ModuleRoot = $PSScriptRoot
 function Start-OmniHub          { & "$ModuleRoot\Omni-Hub.ps1" @args }
 function Start-ConsoleCenter    { & "$ModuleRoot\Console-Toolkit.ps1" @args }
 function Start-ExtendedDevices  { & "$ModuleRoot\Extended-Devices.ps1" @args }
@@ -128,7 +128,7 @@ Export-ModuleMember -Function * -Alias *
 function Update-LaptopWorkstation {
     Write-Host "=== UPDATING LAPTOP EMULATORS, CLI TOOLS & MODULES ===" -ForegroundColor Cyan
     if (Get-Command winget -ErrorAction SilentlyContinue) {
-        winget upgrade --all --silent --accept-package-agreements --accept-source-agreements
+        winget upgrade --all --include-unknown --silent --accept-package-agreements --accept-source-agreements
     }
     if (Get-Module -ListAvailable -Name Terminal-Icons) {
         Update-Module -Name Terminal-Icons -ErrorAction SilentlyContinue
@@ -136,4 +136,25 @@ function Update-LaptopWorkstation {
     Write-Host "[COMPLETE] Laptop workstation tools & emulators are up to date!" -ForegroundColor Green
 }
 Set-Alias -Name update-laptop -Value Update-LaptopWorkstation
+Export-ModuleMember -Function * -Alias *
+
+
+function Start-2009scapeHD {
+    $exe = @("$HOME\Games\2009scape\2009scape-launcher-sc.exe", "$HOME\Downloads\2009scape-launcher-sc.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($exe) { Start-Process $exe -WorkingDirectory (Split-Path $exe -Parent) }
+    else { Write-Warning "2009scape-launcher-sc.exe not found." }
+}
+
+function Backup-2009scapeSave {
+    $src = "C:\Users\Adiako\2009scape\singleplayer\game\data\players\zezimajr.json"
+    $dst = "$HOME\ConsoleSaves\2009scape\zezimajr_$(Get-Date -Format 'yyyyMMdd_HHmmss').json"
+    if (Test-Path $src) {
+        New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
+        Copy-Item $src $dst -Force
+        Write-Host "[BACKED UP] $dst" -ForegroundColor Green
+    }
+}
+
+Set-Alias -Name play-2009scape   -Value Start-2009scapeHD
+Set-Alias -Name backup-2009scape -Value Backup-2009scapeSave
 Export-ModuleMember -Function * -Alias *
