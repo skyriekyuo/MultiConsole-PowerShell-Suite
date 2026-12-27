@@ -1,3 +1,17 @@
+﻿![Anime-Toon 3D Banner](https://githubusercontent.com)
+
+# MultiConsole-PowerShell-Suite — Anime-Toon 3D & devkitPro Native One-Time Boot Edition
+
+[![Release](https://shields.io)](https://github.com)
+[![Theme](https://shields.io)](https://github.com)
+[![Zero DIY](https://shields.io)](https://github.com)
+
+## How to See Your New Anime-Toon 3D Suite Immediately (Zero Terminal / Zero DIY)
+1. **Download the Latest One-Time Boot Bundle:** Open **[Releases -> Latest](https://github.com)** and download the **OneTimeBoot.zip** archive.
+2. **One-Click Install to SD/USB:** Extract the ZIP and double-click **Install-To-SD.bat** (or copy SD_ROOT\ directly onto your console's SD/USB drive).
+3. **Power On & Boot:** Every native configuration file, cel-shaded 3D boot splash, Home Menu theme & badge pack, compiled devkitPro 3D binary, and JRPG boot/shutdown chime activates automatically on first boot.
+
+---
 <p align="center"><img src="assets/banner.svg" alt="MultiConsole-PowerShell-Suite Banner" width="100%"/></p>
 
 # MultiConsole-PowerShell-Suite
@@ -19,26 +33,26 @@ Open-source PowerShell automation, zero-data local console streaming, PC-speed S
 - **Legal & DMCA Safe-Harbor Policy:** [DMCA_AND_LEGAL_NOTICE.md](DMCA_AND_LEGAL_NOTICE.md)
 
 ## Verified Scripts Included in This Repository
-- **`.\bootstrap.ps1`** — Verified PowerShell automation script
-- **`.\Build-NativeExes.ps1`** — Verified PowerShell automation script
-- **`.\Clean-Workspace.ps1`** — Verified PowerShell automation script
-- **`.\Console-Toolkit.ps1`** — Verified PowerShell automation script
-- **`.\Daemon-Worker.ps1`** — Verified PowerShell automation script
-- **`.\Extended-Devices.ps1`** — Verified PowerShell automation script
-- **`.\Fast-BatchLoader.ps1`** — Verified PowerShell automation script
-- **`.\Fleet-Orchestrator.ps1`** — Verified PowerShell automation script
-- **`.\Heal-GitHubFleet.ps1`** — Verified PowerShell automation script
-- **`.\Native-GitHubEngine.ps1`** — Verified PowerShell automation script
-- **`.\New-RepoScript.ps1`** — Verified PowerShell automation script
-- **`.\Niche-Retro-Handhelds.ps1`** — Verified PowerShell automation script
-- **`.\Omni-Hub.ps1`** — Verified PowerShell automation script
-- **`.\SelfHeal-AllRepos.ps1`** — Verified PowerShell automation script
-- **`.\Send-3dsFbiZeroData.ps1`** — Verified PowerShell automation script
-- **`.\Setup-Device.ps1`** — Verified PowerShell automation script
-- **`.\Start-AutoGuardians.ps1`** — Verified PowerShell automation script
-- **`.\Sync-ConsoleSaves.ps1`** — Verified PowerShell automation script
-- **`.\Update-AllConsoles.ps1`** — Verified PowerShell automation script
-- **`.\ZeroData-Universal-Streamer.ps1`** — Verified PowerShell automation script
+- **`.\bootstrap.ps1`** â€” Verified PowerShell automation script
+- **`.\Build-NativeExes.ps1`** â€” Verified PowerShell automation script
+- **`.\Clean-Workspace.ps1`** â€” Verified PowerShell automation script
+- **`.\Console-Toolkit.ps1`** â€” Verified PowerShell automation script
+- **`.\Daemon-Worker.ps1`** â€” Verified PowerShell automation script
+- **`.\Extended-Devices.ps1`** â€” Verified PowerShell automation script
+- **`.\Fast-BatchLoader.ps1`** â€” Verified PowerShell automation script
+- **`.\Fleet-Orchestrator.ps1`** â€” Verified PowerShell automation script
+- **`.\Heal-GitHubFleet.ps1`** â€” Verified PowerShell automation script
+- **`.\Native-GitHubEngine.ps1`** â€” Verified PowerShell automation script
+- **`.\New-RepoScript.ps1`** â€” Verified PowerShell automation script
+- **`.\Niche-Retro-Handhelds.ps1`** â€” Verified PowerShell automation script
+- **`.\Omni-Hub.ps1`** â€” Verified PowerShell automation script
+- **`.\SelfHeal-AllRepos.ps1`** â€” Verified PowerShell automation script
+- **`.\Send-3dsFbiZeroData.ps1`** â€” Verified PowerShell automation script
+- **`.\Setup-Device.ps1`** â€” Verified PowerShell automation script
+- **`.\Start-AutoGuardians.ps1`** â€” Verified PowerShell automation script
+- **`.\Sync-ConsoleSaves.ps1`** â€” Verified PowerShell automation script
+- **`.\Update-AllConsoles.ps1`** â€” Verified PowerShell automation script
+- **`.\ZeroData-Universal-Streamer.ps1`** â€” Verified PowerShell automation script
 
 ## Step-by-Step Quick Start Guide
 
@@ -47,12 +61,12 @@ Open-source PowerShell automation, zero-data local console streaming, PC-speed S
 irm https://githubusercontent.combootstrap.ps1 | iex
 ```
 
-### 2. Fast PC-Speed Batch Loading (`fastload` — ~30–100+ MB/s)
+### 2. Fast PC-Speed Batch Loading (`fastload` â€” ~30â€“100+ MB/s)
 1. Insert your console's microSD card or external USB drive into your Windows PC.
 2. Run `fastload` (or `fastload -Platform 3DS`, `Switch`, `Xbox`, `PlayStation`, `VitaPSP`, `RetroSD`, or `niche` for Dreamcast/Saturn/PS1 ODE/Flipper Zero).
-3. For Nintendo 3DS, `fastload` uses `custom-install` + **3DSBank** (bypassing the 300-title Home Menu cap)—run `custom-install-finalize` in the Homebrew Launcher afterward.
+3. For Nintendo 3DS, `fastload` uses `custom-install` + **3DSBank** (bypassing the 300-title Home Menu cap)â€”run `custom-install-finalize` in the Homebrew Launcher afterward.
 
-### 3. Zero-Data Local Wi-Fi Streaming (`stream` & `fbi3ds` — `0 MB` Cellular Data)
+### 3. Zero-Data Local Wi-Fi Streaming (`stream` & `fbi3ds` â€” `0 MB` Cellular Data)
 1. Turn on Windows **Mobile hotspot** (set **Network band** to **2.4 GHz** for 3DS) and connect your console (`192.168.137.x`).
 2. Open **FBI -> Remote Install -> Receive URLs** on 3DS (keep lid open), **DBI -> Install from HTTP** on Switch, or **VitaShell** on Vita.
 3. Run `fbi3ds` or `stream` in PowerShell to stream SHA-256 deduplicated files without Admin rights.
@@ -65,7 +79,7 @@ irm https://githubusercontent.combootstrap.ps1 | iex
 | Command | Function |
 | :--- | :--- |
 | `omni` | Launch the Master Control Center menu. |
-| `fastload` | Batch-install games at full PC SD/USB speed (~30–100+ MB/s). |
+| `fastload` | Batch-install games at full PC SD/USB speed (~30â€“100+ MB/s). |
 | `stream` / `fbi3ds` | Stream deduplicated files over local Wi-Fi with `0 MB` mobile data. |
 | `update` / `tune` | Wirelessly update CFW (`update`) or stage overclock/resolution profiles (`tune`). |
 | `console` / `ps5` / `devices` / `alldevices` / `niche` | Target specific modern, retro, VR, FPGA, or ODE hardware. |
@@ -81,3 +95,4 @@ irm https://githubusercontent.combootstrap.ps1 | iex
 | **Xbox Series X\|S** | `ALL APPLICATION PACKAGES` (`S-1-15-2-1`) ACL | Applied automatically via `icacls` when running `fastload -Platform Xbox`. |
 | **PS5 / PS4 / Vita / PSP** | None required on PC | Uses `etaHEN`/`GoldHEN` (PS5/PS4) or `NoNpDrm`/`0syscall6` (Vita) directly. |
 | **PS1 / PS2 / Saturn / Dreamcast** | Console BIOS dumps (`scph*.bin`, `dc_boot.bin`, etc.) | Place your legally dumped BIOS files in `BIOS/` on your SD/USB drive. |
+

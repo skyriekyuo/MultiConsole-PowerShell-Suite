@@ -1,0 +1,23 @@
+<svg xmlns="http://w3.org" width="900" height="200" viewBox="0 0 900 200">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e183a"/>
+      <stop offset="45%" stop-color="#0091d7"/>
+      <stop offset="78%" stop-color="#00e1dc"/>
+      <stop offset="100%" stop-color="#ff6eaf"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="200" rx="16" fill="url(#sky)" stroke="#0f1223" stroke-width="6"/>
+  <circle cx="450" cy="112" r="46" fill="#ffeb5a" stroke="#0f1223" stroke-width="4"/>
+  <rect x="3" y="112" width="894" height="85" rx="10" fill="#101a40"/>
+  <line x1="3" y1="112" x2="897" y2="112" stroke="#0f1223" stroke-width="4"/>
+  <line x1="450" y1="112" x2="120" y2="197" stroke="#00ffeb" stroke-width="2"/>
+  <line x1="450" y1="112" x2="300" y2="197" stroke="#00ffeb" stroke-width="2"/>
+  <line x1="450" y1="112" x2="450" y2="197" stroke="#00ffeb" stroke-width="2"/>
+  <line x1="450" y1="112" x2="600" y2="197" stroke="#00ffeb" stroke-width="2"/>
+  <line x1="450" y1="112" x2="780" y2="197" stroke="#00ffeb" stroke-width="2"/>
+  <line x1="3" y1="142" x2="897" y2="142" stroke="#ff78d2" stroke-width="2"/>
+  <line x1="3" y1="172" x2="897" y2="172" stroke="#ff78d2" stroke-width="2"/>
+  <rect x="44" y="24" width="812" height="54" rx="10" fill="#00f0e6" stroke="#0f1223" stroke-width="4"/>
+  <text x="450" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900" fill="#0f1223" text-anchor="middle">ANIME-TOON 3D // DEVKITPRO NATIVE ONE-TIME BOOT SUITE</text>
+</svg>

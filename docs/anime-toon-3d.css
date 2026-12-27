@@ -1,4 +1,3 @@
-/* Anime-Toon 3D Interactive Cel-Shaded Overdrive */
 @keyframes speedPulse { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 body {
     background: linear-gradient(135deg, #0e183a 0%, #0091d7 45%, #00e1dc 75%, #ff6eaf 100%) !important;
