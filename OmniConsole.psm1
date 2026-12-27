@@ -1,4 +1,4 @@
-﻿$ModuleRoot = $PSScriptRoot
+$ModuleRoot = $PSScriptRoot
 function Start-OmniHub          { & "$ModuleRoot\Omni-Hub.ps1" @args }
 function Start-ConsoleCenter    { & "$ModuleRoot\Console-Toolkit.ps1" @args }
 function Start-ExtendedDevices  { & "$ModuleRoot\Extended-Devices.ps1" @args }
@@ -60,3 +60,4 @@ function Publish-FleetReleases {
 }
 Set-Alias -Name publish-releases -Value Publish-FleetReleases
 Export-ModuleMember -Function * -Alias *
+

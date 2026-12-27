@@ -53,4 +53,4 @@ foreach ($a in $Assets) {
     } catch { Write-Warning "Skipped $($a.R): $($_.Exception.Message)" }
 }
 Write-Host "
-All done! Your SD card is ready—no manual hunting or extracting required." -ForegroundColor Yellow
+All done! Your SD card is ready???no manual hunting or extracting required." -ForegroundColor Yellow

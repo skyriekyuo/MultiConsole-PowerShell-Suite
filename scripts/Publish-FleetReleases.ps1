@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$Tag = "v3.0.0-pro-fleet",
     [string]$Notes = "Pro Fleet Release: Non-destructive copy-only safety, full multi-console pro CFW plugins/overlays (rehid, Ultrahand, VitaGrafix, ARK-4, OPL, webMAN MOD, etaHEN, OpenMenu, PortMaster), and synced checklists."
 )
@@ -60,3 +60,4 @@ foreach ($repoName in $targetRepos) {
 
 Remove-Item $relStage -Recurse -Force -ErrorAction SilentlyContinue
 Write-Host "`nAll fleet GitHub Releases ($Tag) are live!" -ForegroundColor Cyan
+
