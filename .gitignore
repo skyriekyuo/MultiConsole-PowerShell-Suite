@@ -48,3 +48,27 @@ Thumbs.db
 *.exe
 __pycache__/
 *.py[cod]
+
+# === EXCLUDE WORKSHOP TOOLS, BINARIES, MODELS & STAGING ===
+tools/
+**/tools/
+bin/
+**/bin/
+ollama-models/
+**/ollama-models/
+build/
+**/build/
+_Workstation_Mirror/
+*.exe
+*.dll
+*.7z
+*.zip
+*.tar.gz
+*.iso
+*.cia
+*.3ds
+*.bcstm
+*.bcwav
+*.bin
+*.pyc
+__pycache__/
