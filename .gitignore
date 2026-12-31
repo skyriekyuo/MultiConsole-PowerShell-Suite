@@ -72,3 +72,8 @@ _Workstation_Mirror/
 *.bin
 *.pyc
 __pycache__/
+tools/*
+workshop/
+workshop/*
+*.gguf
+ollama.exe
